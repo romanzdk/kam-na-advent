@@ -122,5 +122,5 @@
 .weekend-cta:hover{background:var(--forest);text-decoration:underline}
 .weekend-cta[hidden]{display:none}
 .share-selection{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:8px 12px;font-size:.78rem;color:var(--forest)}
-.results-toolbar .selection-share-status{max-width:none;margin-top:6px;overflow-wrap:anywhere}.selection-share-status:empty{display:none}
+.results-toolbar .selection-share-status{max-width:none;margin-top:6px;overflow-wrap:anywhere}.results-toolbar .selection-share-status:empty{margin:0}
 .intro-actions .share-status{flex-basis:100%;margin:0;font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}
