@@ -2290,3 +2290,75 @@ test('the selection link waits for loaded filters, names the omitted location an
     assert.deepEqual(errors, []);
   }, { geoMock: true });
 });
+test('sorting reorders only the list, follows the address and offers nearest only with a known position', async () => {
+  await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    await page.evaluate(() => { window.sameDocument = true; });
+    const historyLength = await page.evaluate(() => history.length);
+    const sort = page.getByRole('combobox', { name: 'Řadit', exact: true });
+    const nearest = page.locator('#sort option[value=distance]');
+    assert.equal(await sort.inputValue(), 'name');
+    assert.equal(await sort.getAttribute('aria-controls'), 'results');
+    assert.deepEqual(await cardIds(page), ['fixture-c', 'fixture-a', 'fixture-b']);
+    assert.equal(await page.locator('.month-heading').count(), 0);
+    assert.equal(await nearest.isDisabled(), true);
+    assert.match(await nearest.innerText(), /poloh/);
+    const marker = page.locator('#map .leaflet-interactive[aria-label*="Beroun"]');
+    await marker.focus();
+    await marker.press('Enter');
+    await page.waitForSelector('.popup-event');
+    assert.deepEqual(await page.locator('.popup-event').allInnerTexts(), ['28. 11. 2026 · Vánoční dílna', '5. 12. 2026 · <img src=x onerror=alert(1)> Adventní setkání']);
+    await page.keyboard.press('Escape');
+    await sort.focus();
+    assert.equal(await sort.evaluate(node => node === document.activeElement), true);
+    await sort.selectOption('date');
+    assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
+    assert.equal(await page.locator('.month-heading').count(), 2);
+    assert.deepEqual(searchEntries(page), [['utm_source', 'x']]);
+    await page.locator('#category').selectOption('tvoreni');
+    await sort.selectOption('name');
+    assert.deepEqual(searchEntries(page), [['utm_source', 'x'], ['typ', 'tvoreni'], ['razeni', 'nazev']]);
+    await page.locator('button[type=reset]').click();
+    assert.equal(await sort.inputValue(), 'date');
+    assert.equal(new URL(page.url()).search, '?utm_source=x');
+    await page.locator('#locate-user').click();
+    await geoSuccess(page);
+    assert.equal(await nearest.isDisabled(), false);
+    assert.equal(await nearest.innerText(), 'Nejblíž ke mně');
+    await sort.selectOption('distance');
+    assert.deepEqual(await cardIds(page), ['fixture-b', 'fixture-c', 'fixture-a']);
+    assert.deepEqual(searchEntries(page), [['utm_source', 'x'], ['razeni', 'vzdalenost']]);
+    await page.locator('#clear-location').click();
+    assert.equal(await sort.inputValue(), 'date');
+    assert.equal(await nearest.isDisabled(), true);
+    assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
+    assert.equal(new URL(page.url()).search, '?utm_source=x');
+    assert.equal(await page.evaluate(() => history.length), historyLength);
+    assert.equal(await page.evaluate(() => window.sameDocument), true);
+    assert.deepEqual(errors, []);
+  }, { base: '/kam-na-advent/?utm_source=x&razeni=nazev', geoMock: true });
+});
+test('unknown or unavailable sort values from a link fall back to date order and leave the address', async () => {
+  for (const value of ['bogus', 'vzdalenost', 'NAZEV']) await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    assert.equal(await page.locator('#sort').inputValue(), 'date');
+    assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
+    assert.deepEqual(searchEntries(page), []);
+    assert.deepEqual(errors, []);
+  }, { base: `/?razeni=${value}` });
+});
+test('the sort control fits phones, keeps 44px and 16px text, and steps aside in the mobile map view', async () => {
+  await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    const sort = page.locator('#sort');
+    const box = await sort.boundingBox();
+    assert(box.height >= 44 && box.x >= 0 && box.x + box.width <= 393, JSON.stringify(box));
+    assert(await sort.evaluate(node => parseFloat(getComputedStyle(node).fontSize)) >= 16);
+    await page.locator('#show-map').click();
+    assert.equal(await sort.isVisible(), false);
+    await page.locator('#show-list').click();
+    assert.equal(await sort.isVisible(), true);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.deepEqual(errors, []);
+  }, { mobile: true });
+});

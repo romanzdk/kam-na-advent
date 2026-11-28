@@ -124,3 +124,7 @@
 .intro-actions .share-status{flex-basis:100%;margin:0;font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}
 .share-selection{margin-top:6px;padding-inline:0;border-color:transparent;background:transparent;color:var(--forest);font-size:.78rem;text-decoration:underline;text-underline-offset:3px;text-align:left}
 .results-toolbar .share-status{max-width:none;overflow-wrap:anywhere}
+.sort-control{display:flex;align-items:center;gap:8px;margin:0 0 18px;font-size:.85rem;font-weight:bold}
+.sort-control select{width:auto;max-width:100%;min-height:44px;font-size:1rem;font-weight:normal}
+@media(max-width:820px){main:has(#explore[data-view=map]) .sort-control{display:none}}
+@media print{.sort-control{display:none}}

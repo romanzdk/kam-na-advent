@@ -1,5 +1,5 @@
-import { filterEvents, filterBounds, SEASON_START, SEASON_END, timeLabel, safeHttps, groupLocations, eventIcs, distanceKm, nearbyEvents, MAP_COLORS, markerCategory, track, weekendEvents, eventCount } from './helpers.js?v=vyber-1';
-import { dayHighlight, eventPermalink, eventIdFromHash, filtersToSearch, filtersFromSearch } from './helpers.js?v=vyber-1';
+import { filterEvents, filterBounds, SEASON_START, SEASON_END, timeLabel, safeHttps, groupLocations, eventIcs, distanceKm, nearbyEvents, MAP_COLORS, markerCategory, track, weekendEvents, eventCount } from './helpers.js?v=razeni-1';
+import { dayHighlight, eventPermalink, eventIdFromHash, filtersToSearch, filtersFromSearch, sortEvents } from './helpers.js?v=razeni-1';
 
 const $ = id => document.getElementById(id);
 const categories = { strom: 'Rozsvícení stromu', mikulas: 'Mikuláš', trhy: 'Trhy a jarmarky', tvoreni: 'Tvoření', setkani: 'Setkání', betlem: 'Betlémy' };
@@ -13,7 +13,7 @@ document.addEventListener('advent:feedback-ready', () => {
 });
 let coverageRegions = [];
 let eventsLoaded = false;
-let visibleEvents = [];
+let visibleEvents = [], mapEvents = [];
 const LIST_BATCH = 20;
 let listLimit = LIST_BATCH, renderedCount = 0, lastFilterKey;
 const listControls = el('div', null, 'list-controls');
@@ -37,7 +37,7 @@ function appendCards() {
   const fragment = document.createDocumentFragment();
   let month = visibleEvents[renderedCount - 1]?.date.slice(0, 7);
   for (const event of visibleEvents.slice(renderedCount, listLimit)) {
-    if (event.date.slice(0, 7) !== month) {
+    if ($('sort').value === 'date' && event.date.slice(0, 7) !== month) {
       month = event.date.slice(0, 7);
       fragment.append(el('h2', monthFormat.format(dateValue(event.date)), 'month-heading'));
     }
@@ -110,7 +110,7 @@ function openPermalink() {
 }
 function applySharedFilters() {
   const shared = filtersFromSearch(location.search, [...$('region').options].map(option => option.value));
-  for (const [id, key] of [['search', 'query'], ['period', 'period'], ['date-from', 'dateFrom'], ['date-to', 'dateTo'], ['category', 'category'], ['region', 'region']]) $(id).value = shared[key];
+  for (const [id, key] of [['search', 'query'], ['period', 'period'], ['date-from', 'dateFrom'], ['date-to', 'dateTo'], ['category', 'category'], ['region', 'region'], ['sort', 'sort']]) $(id).value = shared[key];
 }
 const formFilters = () => Object.fromEntries(new FormData($('filters')));
 // popstate also covers hash changes; hashchange alone misses history entries whose query differs.
@@ -129,7 +129,7 @@ function updateMap() {
     item.append(swatch, document.createTextNode(categories[category] || 'Více typů akcí'));
     $('map-legend').append(item);
   }
-  const groups = groupLocations(visibleEvents);
+  const groups = groupLocations(mapEvents);
   const mappedCount = groups.reduce((sum, group) => sum + group.events.length, 0);
   $('map-count').textContent = `${groups.length} ${groups.length === 1 ? 'místo' : groups.length < 5 ? 'místa' : 'míst'}`;
   if (!map) return;
@@ -169,7 +169,7 @@ function updateMap() {
     autoView = true;
   };
   fitMap();
-  const unmapped = visibleEvents.length - mappedCount;
+  const unmapped = mapEvents.length - mappedCount;
   $('map-notice').textContent = tileFailed ? 'Mapový podklad se nepodařilo načíst. Body a seznam akcí zůstávají dostupné.' : unmapped ? `${unmapped} akcí nemá polohu; najdete je v seznamu.` : 'Vyberte bod pro akce v daném místě.';
 }
 async function ensureMap() {
@@ -364,6 +364,10 @@ function render() {
   const customDates = $('period').value === 'custom';
   $('date-range').hidden = !customDates;
   for (const id of ['date-from', 'date-to']) $(id).disabled = !customDates;
+  const nearest = $('sort').querySelector('[value=distance]');
+  nearest.disabled = !userPosition;
+  nearest.textContent = userPosition ? 'Nejblíž ke mně' : 'Nejblíž ke mně (nejdřív zjistěte polohu)';
+  if (!userPosition && $('sort').value === 'distance') $('sort').value = 'date';
   const filters = formFilters();
   let visible = [], bounds = null, rangeError = '';
   try {
@@ -397,7 +401,8 @@ function render() {
     empty.append(el('h3', rangeError ? 'Zkontrolujte rozsah dat' : 'Žádná akce pro tento výběr'), el('p', rangeError || (emptyRegion ? 'Pro tento kraj zatím nemáme publikované akce. Neznamená to, že se zde nic nekoná. Přehled má neúplné pokrytí.' : userPosition ? 'Žádné akce ve zvoleném okruhu a filtrech; přehled má neúplné pokrytí. Zkuste větší okruh nebo jiné filtry.' : 'Zkuste jiný termín, obec nebo zrušte filtry.')));
     fragment.append(empty);
   }
-  visibleEvents = visible;
+  mapEvents = visible;
+  visibleEvents = sortEvents(visible, filters.sort, userPosition);
   renderedCount = 0;
   $('results').replaceChildren(fragment, listControls);
   appendCards();
@@ -467,7 +472,7 @@ function locationFailureDetails(started, outcome, error) {
   } catch { /* Unsupported policy introspection must not decide permission. */ }
   const message = typeof error?.message === 'string' ? error.message.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 300) : '';
   return [
-    'Verze: vyber-1', `Výsledek: ${outcome}`,
+    'Verze: razeni-1', `Výsledek: ${outcome}`,
     `Kód prohlížeče: ${Number.isFinite(error?.code) ? error.code : 'neuveden'}`,
     `Zpráva prohlížeče: ${message || 'neuvedena'}`,
     `Čekání: ${Math.round((performance.now() - started) / 1000)} s`,
@@ -549,6 +554,7 @@ $('clear-search').addEventListener('click', () => {
 });
 $('filters').addEventListener('input', render);
 $('filters').addEventListener('change', render);
+$('sort').addEventListener('change', render);
 $('weekend-cta')?.addEventListener('click', () => {
   track('klik-vikend');
   $('period').value = 'weekend';
@@ -588,6 +594,7 @@ $('filters').addEventListener('reset', event => {
   $('date-to').value = '';
   $('category').value = '';
   $('region').value = '';
+  $('sort').value = 'date';
   clearLocation();
   lastFilterKey = undefined;
   render();
