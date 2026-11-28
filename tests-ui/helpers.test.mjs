@@ -301,3 +301,11 @@ test('events sort by date, by Czech title or by distance with date, time and tit
   const twins = [event('b', '2026-12-02', null, { title: 'Stejný název' }), event('a', '2026-12-01', null, { title: 'Stejný název' })];
   assert.deepEqual(ids(helpers.sortEvents(twins, 'name')), ['a', 'b'], 'equal titles fall back to date');
 });
+
+test('numbers in titles sort by value in the name order and in the date order tie-break', () => {
+  const ids = list => list.map(e => e.id);
+  const numbered = [event('n18', '2026-12-06', '10:00', { title: '18. Adventní koncert' }), event('n2', '2026-12-06', '10:00', { title: '2. adventní neděle' }), event('text', '2026-12-01', null, { title: 'Adventní trh' })];
+  assert.deepEqual(ids(helpers.sortEvents(numbered, 'name')), ['n2', 'n18', 'text']);
+  assert.deepEqual(ids(helpers.sortEvents(numbered, 'date')), ['text', 'n2', 'n18']);
+  assert.deepEqual(ids(helpers.filterEvents(numbered, {})), ['text', 'n2', 'n18'], 'filterEvents shares the same date order');
+});
