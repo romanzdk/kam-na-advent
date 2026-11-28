@@ -222,3 +222,46 @@ test('every cache-busting token and the diagnostic version agree, and local modu
   assert.equal(new Set(tokens).size, 1, tokens.join(' '));
   for (const text of files.slice(2)) assert.doesNotMatch(text, /from '\.\/[\w-]+\.js'/);
 });
+
+test('filters become a readable query that keeps foreign parameters and omits defaults', () => {
+  assert.equal(typeof helpers.filtersToSearch, 'function');
+  assert.equal(helpers.filtersToSearch({}), '');
+  assert.equal(helpers.filtersToSearch({ query: '  ', period: 'all', category: '', region: '' }), '');
+  assert.equal(helpers.filtersToSearch({ query: ' vánoční trhy ', region: 'Zlínský kraj', period: 'weekend', category: 'trhy' }), '?hledat=v%C3%A1no%C4%8Dn%C3%AD+trhy&kraj=Zl%C3%ADnsk%C3%BD+kraj&termin=vikend&typ=trhy');
+  assert.equal(helpers.filtersToSearch({ period: 'custom', dateFrom: '2026-12-01', dateTo: '' }), '?termin=vlastni&od=2026-12-01');
+  assert.equal(helpers.filtersToSearch({ period: 'next7', dateFrom: '2026-12-01', dateTo: '2026-12-02' }), '?termin=7-dni');
+  assert.equal(helpers.filtersToSearch({ period: 'today' }), '?termin=dnes');
+  assert.equal(helpers.filtersToSearch({ period: '__proto__' }), '');
+  assert.equal(helpers.filtersToSearch({ category: 'strom' }, '?utm_source=x&hledat=old&od=2026-12-01#akce=e-1'), '?utm_source=x&typ=strom');
+  assert.equal(helpers.filtersToSearch({}, '?hledat=old&kraj=x'), '');
+});
+
+test('shared queries restore only valid filters and silently drop the rest', () => {
+  assert.equal(typeof helpers.filtersFromSearch, 'function');
+  const empty = { query: '', period: 'all', dateFrom: '', dateTo: '', category: '', region: '' };
+  const regions = ['Zlínský kraj', 'Středočeský kraj'];
+  assert.deepEqual(helpers.filtersFromSearch('', regions), empty);
+  assert.deepEqual(helpers.filtersFromSearch('?hledat=+trhy+&kraj=Zl%C3%ADnsk%C3%BD+kraj&termin=vikend&typ=trhy&utm_source=x', regions), { ...empty, query: 'trhy', region: 'Zlínský kraj', period: 'weekend', category: 'trhy' });
+  assert.deepEqual(helpers.filtersFromSearch('?termin=vlastni&od=2026-12-01&do=2026-12-06', regions), { ...empty, period: 'custom', dateFrom: '2026-12-01', dateTo: '2026-12-06' });
+  for (const [period, value] of [['today', 'dnes'], ['next7', '7-dni']]) assert.equal(helpers.filtersFromSearch(`?termin=${value}`).period, period);
+  for (const search of ['?kraj=Praha', '?kraj=', '?typ=mixed', '?typ=__proto__', '?typ=STROM', '?termin=weekend', '?termin=custom', '?termin=all', '?termin=constructor', '?od=2026-12-01&do=2026-12-02', '?hledat=%20%20', '?lat=49.1&query=secret'])
+    assert.deepEqual(helpers.filtersFromSearch(search, regions), empty, search);
+  assert.deepEqual(helpers.filtersFromSearch('?kraj=Zl%C3%ADnsk%C3%BD+kraj'), empty);
+  for (const [search, from, to] of [
+    ['?termin=vlastni&od=2026-11-31&do=2026-12-06', '', '2026-12-06'],
+    ['?termin=vlastni&od=2026-11-01&do=2026-12-25', '', ''],
+    ['?termin=vlastni&od=1.12.2026', '', ''],
+    ['?termin=vlastni&od=2026-12-06&do=2026-12-01', '', ''],
+    ['?termin=vlastni&do=2026-12-06', '', '2026-12-06']
+  ]) assert.deepEqual(helpers.filtersFromSearch(search, regions), { ...empty, period: 'custom', dateFrom: from, dateTo: to }, search);
+  assert.equal(helpers.filtersFromSearch('?hledat=%E0%A4%A&hledat=druh%C3%BD').query, '\uFFFD%A');
+  assert.equal(helpers.filtersFromSearch(`?hledat=${'a'.repeat(300)}`).query.length, 200);
+});
+
+test('a shared selection survives the round trip and keeps the same results', () => {
+  const regions = ['Středočeský kraj'];
+  const filters = { query: 'dílna', region: 'Středočeský kraj', period: 'custom', dateFrom: '2026-11-25', dateTo: '2026-12-01', category: 'tvoreni' };
+  assert.deepEqual(helpers.filtersFromSearch(helpers.filtersToSearch(filters), regions), filters);
+  const events = [event('match', '2026-11-28', null, { title: 'Vánoční dílna', category: 'tvoreni', region: 'Středočeský kraj' }), event('other', '2026-11-28', null, { category: 'tvoreni', region: 'Středočeský kraj' })];
+  assert.deepEqual(helpers.filterEvents(events, helpers.filtersFromSearch(helpers.filtersToSearch(filters), regions)).map(e => e.id), ['match']);
+});
