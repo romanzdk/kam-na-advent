@@ -188,6 +188,7 @@ Web posílá do GoatCounteru vedle návštěv i pojmenované události (`site/he
 | `klik-kalendar` | Do kalendáře (.ics) |
 | `klik-sdilet-akci` | Sdílet u akce |
 | `klik-sdilet-web` | Sdílet mapu |
+| `klik-sdilet-vyber` | Kopírovat odkaz na tento výběr |
 | `klik-vikend` | tlačítko Tento víkend |
 | `tip-prijat` / `hlaseni-prijato` | služba přijala tip / hlášení chyby (ne při selhání) |
 
