@@ -2195,6 +2195,82 @@ test('shared selection links restore every filter, follow changes in place and k
     assert.deepEqual(errors, []);
   }, { data: regionalFixture, base: '/kam-na-advent/?utm_source=x&hledat=d%C3%ADlna&kraj=Plze%C5%88sk%C3%BD+kraj&termin=vlastni&od=2026-11-25&do=2026-12-01&typ=tvoreni' });
 });
+test('sorting reorders only the list, keeps month headings for date order and leaves map markers alone', async () => {
+  await app(async (page, errors) => {
+    await page.waitForSelector('.map-marker');
+    const sort = page.getByLabel('Řadit', { exact: true });
+    assert.equal(await sort.evaluate(n => n.tagName), 'SELECT');
+    assert.deepEqual(await sort.locator('option').evaluateAll(nodes => nodes.map(n => [n.value, n.textContent, n.disabled])), [['date', 'Podle data', false], ['distance', 'Nejblíž ke mně', true], ['name', 'Podle názvu', false]]);
+    assert.equal(await sort.inputValue(), 'date');
+    assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
+    assert.equal(await page.locator('.month-heading').count(), 2);
+    const mapCount = await page.locator('#map-count').innerText();
+    await page.evaluate(() => { window.firstMarker = document.querySelector('.map-marker'); });
+    await sort.focus();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await sort.inputValue(), 'name', 'keyboard skips the unavailable distance option');
+    assert.deepEqual(await cardIds(page), ['fixture-c', 'fixture-a', 'fixture-b']);
+    assert.equal(await page.locator('.month-heading').count(), 0);
+    assert.deepEqual(searchEntries(page), [['razeni', 'nazev']]);
+    assert.equal(await page.evaluate(() => window.firstMarker.isConnected && document.querySelector('.map-marker') === window.firstMarker), true, 'sorting alone does not rebuild markers');
+    assert.equal(await page.locator('#map-count').innerText(), mapCount);
+    await sort.selectOption('date');
+    assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
+    assert.equal(await page.locator('.month-heading').count(), 2);
+    assert.equal(new URL(page.url()).search, '');
+    await sort.selectOption('name');
+    await page.locator('#category').selectOption('tvoreni');
+    assert.deepEqual(searchEntries(page), [['typ', 'tvoreni'], ['razeni', 'nazev']]);
+    await page.locator('button[type=reset]').click();
+    assert.equal(await sort.inputValue(), 'date');
+    assert.equal(new URL(page.url()).search, '');
+    assert.deepEqual(errors, []);
+  });
+});
+test('shared sort links restore name order and silently drop distance without a known position', async () => {
+  await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    assert.equal(await page.locator('#sort').inputValue(), 'name');
+    assert.deepEqual(await cardIds(page), ['fixture-c', 'fixture-a', 'fixture-b']);
+    assert.deepEqual(searchEntries(page), [['razeni', 'nazev']]);
+    assert.deepEqual(errors, []);
+  }, { base: '/kam-na-advent/?razeni=nazev' });
+  for (const value of ['vzdalenost', 'nahodne']) await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    assert.equal(await page.locator('#sort').inputValue(), 'date');
+    assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
+    assert.deepEqual(searchEntries(page), [['utm_source', 'x']], value);
+    assert.deepEqual(errors, []);
+  }, { base: `/kam-na-advent/?utm_source=x&razeni=${value}` });
+});
+test('nearest-first needs a known position, never writes it to the URL and ends with the nearby search', async () => {
+  for (const mobile of [false, true]) await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    const sort = page.locator('#sort'), distance = sort.locator('option[value="distance"]');
+    assert.equal(await distance.evaluate(n => n.disabled), true);
+    await page.locator('#locate-user').click();
+    await geoSuccess(page);
+    await page.waitForSelector('#clear-location:not([hidden])');
+    assert.equal(await distance.evaluate(n => n.disabled), false);
+    assert.equal(await sort.inputValue(), 'date', 'location alone does not change the order');
+    await sort.selectOption('distance');
+    assert.deepEqual(await cardIds(page), ['fixture-b', 'fixture-c', 'fixture-a']);
+    assert.deepEqual(searchEntries(page), [['razeni', 'vzdalenost']]);
+    await page.locator('#clear-location').click();
+    assert.equal(await sort.inputValue(), 'date');
+    assert.equal(await distance.evaluate(n => n.disabled), true);
+    assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
+    assert.equal(new URL(page.url()).search, '');
+    await page.locator('#locate-user').click();
+    await geoSuccess(page, 1);
+    await page.waitForSelector('#clear-location:not([hidden])');
+    await sort.selectOption('name');
+    await page.locator('#clear-location').click();
+    assert.equal(await sort.inputValue(), 'name', 'only the distance order depends on the position');
+    assert.deepEqual(await page.evaluate(() => window.storageWrites), []);
+    assert.deepEqual(errors, []);
+  }, { mobile, geoMock: true });
+});
 test('invalid shared values are ignored and an event fragment still wins over shared filters', async () => {
   await app(async (page, errors) => {
     await page.waitForSelector('.event-card');
