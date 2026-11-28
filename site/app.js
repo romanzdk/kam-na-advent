@@ -1,5 +1,5 @@
-import { filterEvents, filterBounds, SEASON_START, SEASON_END, timeLabel, safeHttps, groupLocations, eventIcs, distanceKm, nearbyEvents, MAP_COLORS, markerCategory, track, weekendEvents, eventCount } from './helpers.js?v=tyden-1';
-import { dayHighlight, eventPermalink, eventIdFromHash } from './helpers.js?v=tyden-1';
+import { filterEvents, filterBounds, SEASON_START, SEASON_END, timeLabel, safeHttps, groupLocations, eventIcs, distanceKm, nearbyEvents, MAP_COLORS, markerCategory, track, weekendEvents, eventCount } from './helpers.js?v=vyber-1';
+import { dayHighlight, eventPermalink, eventIdFromHash, selectionSearch, selectionUrl, filtersFromSearch } from './helpers.js?v=vyber-1';
 
 const $ = id => document.getElementById(id);
 const categories = { strom: 'Rozsvícení stromu', mikulas: 'Mikuláš', trhy: 'Trhy a jarmarky', tvoreni: 'Tvoření', setkani: 'Setkání', betlem: 'Betlémy' };
@@ -353,6 +353,7 @@ function render() {
   $('date-range').hidden = !customDates;
   for (const id of ['date-from', 'date-to']) $(id).disabled = !customDates;
   const filters = Object.fromEntries(new FormData($('filters')));
+  syncSelectionUrl(filters);
   let visible = [], bounds = null, rangeError = '';
   try {
     if (customDates && ['date-from', 'date-to'].some(id => $(id).validity.badInput)) throw new RangeError('Zadejte platné datum.');
@@ -371,6 +372,7 @@ function render() {
   const filterKey = JSON.stringify([filters, userPosition?.lat, userPosition?.lon, $('nearby-radius').value, rangeError]);
   if (filterKey === lastFilterKey) return;
   lastFilterKey = filterKey;
+  $('selection-share-status').replaceChildren();
   listLimit = LIST_BATCH;
   const fragment = document.createDocumentFragment();
   if (!visible.length) {
@@ -388,6 +390,28 @@ function render() {
   const scope = [filters.region].filter(Boolean);
   $('result-count').textContent = rangeError ? 'Opravte rozsah dat.' : `${eventCount(visible.length)} · ${[...scope, period].join(' · ')}`;
   updateMap();
+}
+let selectionUrlTimer, selectionApplied = false;
+// Mirror the filters in the address bar without reloading; typing in the search field waits for a pause. The hash stays untouched.
+function syncSelectionUrl(filters) {
+  clearTimeout(selectionUrlTimer);
+  const write = () => {
+    const search = selectionSearch(filters, location.search);
+    if (search !== location.search) history.replaceState(history.state, '', `${location.pathname}${search}${location.hash}`);
+  };
+  if (document.activeElement === $('search')) selectionUrlTimer = setTimeout(write, 500);
+  else write();
+}
+function applySelection() {
+  if (selectionApplied) return;
+  selectionApplied = true;
+  const selection = filtersFromSearch(location.search, { regions: [...$('region').options].map(option => option.value).filter(Boolean), categories: Object.keys(categories) });
+  $('search').value = selection.query || '';
+  $('period').value = selection.period || 'all';
+  $('date-from').value = selection.dateFrom || '';
+  $('date-to').value = selection.dateTo || '';
+  $('category').value = selection.category || '';
+  $('region').value = selection.region || '';
 }
 let scrollBeforeExpand = 0;
 function expandMap(expanded) {
@@ -449,7 +473,7 @@ function locationFailureDetails(started, outcome, error) {
   } catch { /* Unsupported policy introspection must not decide permission. */ }
   const message = typeof error?.message === 'string' ? error.message.replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, 300) : '';
   return [
-    'Verze: tyden-1', `Výsledek: ${outcome}`,
+    'Verze: vyber-1', `Výsledek: ${outcome}`,
     `Kód prohlížeče: ${Number.isFinite(error?.code) ? error.code : 'neuveden'}`,
     `Zpráva prohlížeče: ${message || 'neuvedena'}`,
     `Čekání: ${Math.round((performance.now() - started) / 1000)} s`,
@@ -557,6 +581,26 @@ $('share-site')?.addEventListener('click', async () => {
     }
   } finally { siteSharing = false; }
 });
+let selectionSharing = false;
+$('share-selection').addEventListener('click', async () => {
+  if (selectionSharing || !eventsLoaded) return;
+  selectionSharing = true;
+  track('klik-sdilet-vyber');
+  const status = $('selection-share-status'), nativeShare = typeof navigator.share === 'function';
+  const url = selectionUrl(Object.fromEntries(new FormData($('filters'))), new URL('./', import.meta.url).href);
+  status.replaceChildren();
+  try {
+    if (nativeShare) await navigator.share({ title: document.title, url });
+    else await navigator.clipboard.writeText(url);
+    status.textContent = nativeShare ? 'Odkaz předán ke sdílení.' : 'Odkaz zkopírován.';
+  } catch (error) {
+    if (!(nativeShare && error?.name === 'AbortError')) {
+      const manual = el('a', url, 'share-url');
+      manual.href = url;
+      status.append(document.createTextNode('Sdílení není dostupné. Zkopírujte odkaz ručně: '), manual);
+    }
+  } finally { selectionSharing = false; }
+});
 $('filters').addEventListener('reset', event => {
   event.preventDefault();
   $('search').value = '';
@@ -585,6 +629,7 @@ async function load() {
   eventsLoaded = false;
   lastFilterKey = undefined;
   $('locate-user').disabled = true;
+  $('share-selection').disabled = true;
   for (const control of $('filters').elements) control.disabled = true;
   $('results').setAttribute('aria-busy', 'true');
   $('results').replaceChildren(el('p', 'Načítáme adventní akce…', 'state-message'));
@@ -599,8 +644,10 @@ async function load() {
     document.dispatchEvent(new CustomEvent('advent:catalog', { detail: events }));
     $('locate-user').disabled = false;
     updateRegions();
+    applySelection();
     $('data-updated').textContent = `Přehled aktualizován ${dateFormat.format(dateValue(data.generatedAt))}.`;
     for (const control of $('filters').elements) control.disabled = false;
+    $('share-selection').disabled = false;
     render();
     openPermalink();
     if (desktop.matches || $('explore').dataset.view === 'map') ensureMap();

@@ -162,3 +162,56 @@ export function filterEvents(events, filters = {}, now = new Date()) {
     (!bounds || (event.date <= bounds[1] && (event.endDate || event.date) >= bounds[0]))
   ).sort((a, b) => `${a.date} ${a.startTime || '99:99'}`.localeCompare(`${b.date} ${b.startTime || '99:99'}`) || a.title.localeCompare(b.title, 'cs'));
 }
+
+// Shareable selection: filters <-> short query parameters. Defaults are never written; unknown or invalid values are ignored.
+const SELECTION_KEYS = ['q', 'termin', 'od', 'do', 'typ', 'kraj'];
+const PERIOD_PARAMS = Object.freeze({ today: 'dnes', weekend: 'vikend', next7: '7dni' });
+const QUERY_LIMIT = 200;
+const seasonDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(`${value}T12:00:00Z`)) && new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) === value && value >= SEASON_START && value <= SEASON_END;
+export function selectionParams(filters = {}) {
+  const params = new URLSearchParams();
+  const query = typeof filters.query === 'string' ? filters.query.trim() : '';
+  if (query && query.length <= QUERY_LIMIT) params.set('q', query);
+  if (filters.period === 'custom') {
+    if (seasonDate(filters.dateFrom)) params.set('od', filters.dateFrom);
+    if (seasonDate(filters.dateTo)) params.set('do', filters.dateTo);
+  } else if (Object.hasOwn(PERIOD_PARAMS, filters.period)) params.set('termin', PERIOD_PARAMS[filters.period]);
+  if (typeof filters.category === 'string' && filters.category) params.set('typ', filters.category);
+  if (typeof filters.region === 'string' && filters.region) params.set('kraj', filters.region);
+  return params;
+}
+export function selectionSearch(filters = {}, currentSearch = '') {
+  const params = new URLSearchParams(typeof currentSearch === 'string' ? currentSearch : '');
+  for (const key of SELECTION_KEYS) params.delete(key);
+  for (const [key, value] of selectionParams(filters)) params.append(key, value);
+  const search = params.toString();
+  return search ? `?${search}` : '';
+}
+export function selectionUrl(filters, pageUrl) {
+  try {
+    const url = new URL(pageUrl);
+    if (!['http:', 'https:'].includes(url.protocol)) return null;
+    return `${url.origin}${url.pathname}${selectionSearch(filters)}`;
+  } catch { return null; }
+}
+export function filtersFromSearch(search, { regions = [], categories = [] } = {}) {
+  const params = new URLSearchParams(typeof search === 'string' ? search : '');
+  const filters = {};
+  const query = params.get('q')?.trim();
+  if (query && query.length <= QUERY_LIMIT) filters.query = query;
+  let from = params.get('od'), through = params.get('do');
+  if (!seasonDate(from)) from = null;
+  if (!seasonDate(through)) through = null;
+  if (from && through && from > through) from = through = null;
+  if (from || through) {
+    filters.period = 'custom';
+    if (from) filters.dateFrom = from;
+    if (through) filters.dateTo = through;
+  } else {
+    const period = Object.keys(PERIOD_PARAMS).find(key => PERIOD_PARAMS[key] === params.get('termin'));
+    if (period) filters.period = period;
+  }
+  if (categories.includes(params.get('typ'))) filters.category = params.get('typ');
+  if (params.get('kraj') && regions.includes(params.get('kraj'))) filters.region = params.get('kraj');
+  return filters;
+}

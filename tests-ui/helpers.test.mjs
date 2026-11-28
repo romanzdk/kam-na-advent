@@ -222,3 +222,48 @@ test('every cache-busting token and the diagnostic version agree, and local modu
   assert.equal(new Set(tokens).size, 1, tokens.join(' '));
   for (const text of files.slice(2)) assert.doesNotMatch(text, /from '\.\/[\w-]+\.js'/);
 });
+
+test('shareable selection writes only non-default filters with short readable parameters', () => {
+  assert.equal(typeof helpers.selectionParams, 'function');
+  assert.equal(helpers.selectionParams({}).toString(), '');
+  assert.equal(helpers.selectionParams({ query: '  ', period: 'all', category: '', region: '' }).toString(), '');
+  assert.equal(helpers.selectionParams({ query: ' Trhy ', period: 'weekend', category: 'trhy', region: 'Plzeňský kraj' }).toString(), 'q=Trhy&termin=vikend&typ=trhy&kraj=Plze%C5%88sk%C3%BD+kraj');
+  assert.equal(helpers.selectionParams({ period: 'today' }).toString(), 'termin=dnes');
+  assert.equal(helpers.selectionParams({ period: 'next7' }).toString(), 'termin=7dni');
+  assert.equal(helpers.selectionParams({ period: 'custom', dateFrom: '2026-12-01', dateTo: '2026-12-07' }).toString(), 'od=2026-12-01&do=2026-12-07');
+  assert.equal(helpers.selectionParams({ period: 'custom', dateFrom: '2026-12-01', dateTo: '' }).toString(), 'od=2026-12-01');
+  assert.equal(helpers.selectionParams({ period: 'custom', dateFrom: '', dateTo: '' }).toString(), '');
+  assert.equal(helpers.selectionParams({ period: 'custom', dateFrom: '2026-02-30', dateTo: '2027-01-01' }).toString(), '');
+  assert.equal(helpers.selectionParams({ period: 'weekend', dateFrom: '2026-12-01' }).toString(), 'termin=vikend', 'stale dates of an inactive custom range are not written');
+  assert.equal(helpers.selectionParams({ query: 'x'.repeat(201) }).toString(), '');
+});
+
+test('shareable selection keeps foreign parameters and the hash owner untouched and builds a clean own-site link', () => {
+  assert.equal(helpers.selectionSearch({ category: 'strom' }, '?utm_source=x&typ=trhy&q=old'), '?utm_source=x&typ=strom');
+  assert.equal(helpers.selectionSearch({}, '?q=old&kraj=Zl%C3%ADnsk%C3%BD+kraj'), '');
+  assert.equal(helpers.selectionSearch({}, ''), '');
+  assert.equal(helpers.selectionSearch({ query: 'a&b=c#d' }), '?q=a%26b%3Dc%23d');
+  assert.equal(helpers.selectionUrl({ query: 'věnec', category: 'tvoreni' }, 'https://example.cz/kam-na-advent/?utm_source=x#akce=e-1'), 'https://example.cz/kam-na-advent/?q=v%C4%9Bnec&typ=tvoreni');
+  assert.equal(helpers.selectionUrl({}, 'https://example.cz/'), 'https://example.cz/');
+  assert.equal(helpers.selectionUrl({ category: 'strom' }, 'javascript:alert(1)'), null);
+  assert.equal(helpers.selectionUrl({ category: 'strom' }, 'not a url'), null);
+});
+
+test('shareable selection reads back the same filters and silently ignores unknown or invalid values', () => {
+  assert.equal(typeof helpers.filtersFromSearch, 'function');
+  const known = { regions: ['Plzeňský kraj', 'Zlínský kraj'], categories: ['strom', 'trhy'] };
+  const filters = { query: 'Trhy', period: 'weekend', category: 'trhy', region: 'Plzeňský kraj' };
+  assert.deepEqual(helpers.filtersFromSearch(helpers.selectionSearch(filters), known), filters);
+  const custom = { period: 'custom', dateFrom: '2026-12-01', dateTo: '2026-12-07' };
+  assert.deepEqual(helpers.filtersFromSearch(helpers.selectionSearch(custom), known), custom);
+  assert.deepEqual(helpers.filtersFromSearch('?do=2026-12-07', known), { period: 'custom', dateTo: '2026-12-07' });
+  assert.deepEqual(helpers.filtersFromSearch('?od=2026-12-01&termin=dnes', known), { period: 'custom', dateFrom: '2026-12-01' }, 'explicit dates win over a period');
+  assert.deepEqual(helpers.filtersFromSearch('', known), {});
+  assert.deepEqual(helpers.filtersFromSearch(undefined), {});
+  for (const search of ['?typ=koncert', '?typ=', '?kraj=Mars', '?kraj=', '?termin=zitra', '?termin=custom', '?termin=all', '?q=', '?q=%20%20', `?q=${'x'.repeat(201)}`,
+    '?od=2026-11-19', '?do=2026-12-25', '?od=2026-02-30', '?od=1.12.2026', '?od=2026-12-07&do=2026-12-01', '?query=Beroun&lat=49.1&lon=14.2&akce=e-1', '?region=Plzeňský kraj&category=trhy'])
+    assert.deepEqual(helpers.filtersFromSearch(search, known), {}, search);
+  assert.deepEqual(helpers.filtersFromSearch('?od=2026-02-30&do=2026-12-07&typ=koncert&kraj=Zl%C3%ADnsk%C3%BD+kraj', known), { period: 'custom', dateTo: '2026-12-07', region: 'Zlínský kraj' }, 'valid values survive next to invalid ones');
+  assert.deepEqual(helpers.filtersFromSearch('?typ=strom&typ=trhy', known), { category: 'strom' }, 'first repeated value wins');
+  assert.deepEqual(helpers.filtersFromSearch('?q=%3Cscript%3E', known), { query: '<script>' }, 'text stays literal; rendering uses text nodes');
+});

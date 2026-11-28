@@ -1066,6 +1066,7 @@ test('nearby is opt-in, filters chronologically, keeps other filters and clears 
     await geoSuccess(page);
     await page.waitForSelector('.user-location-marker');
     assert.equal(await page.locator('#nearby-radius').inputValue(), '50');
+    assert.equal(page.url(), originalURL, 'location never enters the URL');
     assert.deepEqual(await page.locator('.event-card').evaluateAll(nodes => nodes.map(n => n.dataset.id)), ['fixture-a', 'fixture-b', 'fixture-c']);
     assert.equal(await page.locator('#map-count').innerText(), '2 místa');
     if (mobile) assert.equal(await page.locator('#map-panel').isVisible(), true);
@@ -1080,7 +1081,7 @@ test('nearby is opt-in, filters chronologically, keeps other filters and clears 
     assert.equal(await page.locator('.user-location-marker').count(), 0);
     assert.equal(await page.locator('#category').inputValue(), 'tvoreni');
     assert.equal(await page.locator('#nearby-radius').isVisible(), false);
-    assert.equal(page.url(), originalURL);
+    assert.equal(page.url(), `${originalURL}?typ=tvoreni`, 'only the ordinary filter is shareable, never position or radius');
     assert.deepEqual(await page.evaluate(() => window.storageWrites), []);
     assert.deepEqual(errors, []);
   }, { mobile, geoMock: true });
@@ -1687,6 +1688,72 @@ test('one search field: no separate town filter, region combines with other filt
     assert.equal(await page.locator('.event-card').count(), 3);
     assert.deepEqual(errors, []);
   }, { data: regionalFixture, mobile: true });
+});
+
+test('shareable selection restores filters from the URL, ignores invalid values and mirrors changes without reloading', async () => {
+  const plzen = 'kraj=Plze%C5%88sk%C3%BD+kraj';
+  await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    const search = () => new URL(page.url()).search;
+    assert.equal(await page.locator('#region').inputValue(), 'Plzeňský kraj');
+    assert.equal(await page.locator('#category').inputValue(), '');
+    assert.equal(await page.locator('#period').inputValue(), 'all');
+    assert.deepEqual(await page.locator('.event-card').evaluateAll(nodes => nodes.map(n => n.dataset.id)), ['fixture-b']);
+    assert.equal(search(), `?utm_source=x&${plzen}`, 'invalid values drop out, foreign parameters stay');
+    await page.evaluate(() => { window.sameDocument = true; });
+    await page.locator('#category').selectOption('tvoreni');
+    assert.equal(search(), `?utm_source=x&typ=tvoreni&${plzen}`);
+    await page.locator('#search').fill('dílna');
+    assert.equal(search(), `?utm_source=x&typ=tvoreni&${plzen}`, 'typing waits for a pause');
+    await page.clock.runFor(600);
+    assert.equal(search(), `?utm_source=x&q=d%C3%ADlna&typ=tvoreni&${plzen}`);
+    await page.locator('#period').selectOption('custom');
+    await page.locator('#date-from').fill('2026-11-28');
+    assert.equal(search(), `?utm_source=x&q=d%C3%ADlna&od=2026-11-28&typ=tvoreni&${plzen}`);
+    assert.equal(await page.locator('.event-card').count(), 1);
+    assert.equal(await page.evaluate(() => window.sameDocument), true, 'no reload');
+    await page.evaluate(() => {
+      window.copies = [];
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async value => { window.copies.push(value); } } });
+    });
+    const button = page.getByRole('button', { name: 'Kopírovat odkaz na tento výběr', exact: true });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.copies.length === 1);
+    const copied = (await page.evaluate(() => window.copies))[0];
+    assert.equal(copied, `${origin}/kam-na-advent/?q=d%C3%ADlna&od=2026-11-28&typ=tvoreni&${plzen}`, 'own-site link without foreign parameters or hash');
+    assert.equal(await page.locator('#selection-share-status').innerText(), 'Odkaz zkopírován.');
+    assert.equal(await page.locator('#selection-share-status').getAttribute('role'), 'status');
+    await page.getByRole('button', { name: 'Zrušit filtry', exact: true }).click();
+    assert.equal(search(), '?utm_source=x');
+    assert.equal(await page.locator('#selection-share-status').innerText(), '');
+    await page.goto(copied);
+    await page.waitForSelector('.event-card');
+    assert.equal(await page.locator('#search').inputValue(), 'dílna');
+    assert.equal(await page.locator('#period').inputValue(), 'custom');
+    assert.equal(await page.locator('#date-from').inputValue(), '2026-11-28');
+    assert.equal(await page.locator('#date-range').isVisible(), true);
+    assert.equal(await page.locator('#category').inputValue(), 'tvoreni');
+    assert.equal(await page.locator('#region').inputValue(), 'Plzeňský kraj');
+    assert.deepEqual(await page.locator('.event-card').evaluateAll(nodes => nodes.map(n => n.dataset.id)), ['fixture-b']);
+    assert.equal(new URL(page.url()).search, new URL(copied).search, 'opening a shared link does not rewrite it');
+    assert.deepEqual(errors, []);
+  }, { data: regionalFixture, base: `/kam-na-advent/?utm_source=x&${plzen}&typ=koncert&termin=zitra&od=2026-13-01` });
+});
+
+test('shareable selection keeps event permalinks working and leaves the hash untouched', async () => {
+  for (const mobile of [false, true]) await app(async (page, errors) => {
+    await page.waitForSelector('.event-card.selected');
+    assert.equal(await page.locator('.event-card.selected').getAttribute('data-id'), 'e-c');
+    assert.equal(await page.locator('#category').inputValue(), '', 'an incompatible filter yields to the linked event');
+    assert.equal(new URL(page.url()).search, '', 'the URL follows the cleared filter');
+    assert.equal(new URL(page.url()).hash, '#akce=e-c');
+    await page.locator('#category').selectOption('setkani');
+    assert.equal(new URL(page.url()).search, '?typ=setkani');
+    assert.equal(new URL(page.url()).hash, '#akce=e-c');
+    assert.deepEqual(errors, []);
+  }, { data: permalinkFixture, mobile, base: '/kam-na-advent/?typ=trhy#akce=e-c' });
 });
 
 test('footer credits Roman and links his website, GitHub, project and privacy page', async () => {
