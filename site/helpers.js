@@ -197,6 +197,7 @@ function byDate(a, b) {
 }
 export function sortEvents(events, sort, position) {
   if (sort === 'name') return [...events].sort((a, b) => czechTitles.compare(a.title, b.title) || byDate(a, b));
-  if (sort !== 'distance' || !Number.isFinite(distanceKm(position, position))) return [...events].sort(byDate);
+  const hasPosition = Number.isFinite(distanceKm(position, position));
+  if (sort !== 'distance' || !hasPosition) return [...events].sort(byDate);
   return events.map(event => [distanceKm(position, event.location), event]).sort(([da, a], [db, b]) => da - db || byDate(a, b)).map(([, event]) => event);
 }

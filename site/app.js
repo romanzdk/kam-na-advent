@@ -13,7 +13,7 @@ document.addEventListener('advent:feedback-ready', () => {
 });
 let coverageRegions = [];
 let eventsLoaded = false;
-let visibleEvents = [], mapEvents = [];
+let visibleEvents = [], mapEvents = [], listSort = 'date';
 const LIST_BATCH = 20;
 let listLimit = LIST_BATCH, renderedCount = 0, lastFilterKey;
 const listControls = el('div', null, 'list-controls');
@@ -37,7 +37,7 @@ function appendCards() {
   const fragment = document.createDocumentFragment();
   let month = visibleEvents[renderedCount - 1]?.date.slice(0, 7);
   for (const event of visibleEvents.slice(renderedCount, listLimit)) {
-    if ($('sort').value === 'date' && event.date.slice(0, 7) !== month) {
+    if (listSort === 'date' && event.date.slice(0, 7) !== month) {
       month = event.date.slice(0, 7);
       fragment.append(el('h2', monthFormat.format(dateValue(event.date)), 'month-heading'));
     }
@@ -364,9 +364,8 @@ function render() {
   const customDates = $('period').value === 'custom';
   $('date-range').hidden = !customDates;
   for (const id of ['date-from', 'date-to']) $(id).disabled = !customDates;
-  const nearest = $('sort').querySelector('[value=distance]');
-  nearest.disabled = !userPosition;
-  nearest.textContent = userPosition ? 'Nejblíž ke mně' : 'Nejblíž ke mně (nejdřív zjistěte polohu)';
+  $('sort-hint').hidden = Boolean(userPosition);
+  $('sort').querySelector('[value=distance]').disabled = !userPosition;
   if (!userPosition && $('sort').value === 'distance') $('sort').value = 'date';
   const filters = formFilters();
   let visible = [], bounds = null, rangeError = '';
@@ -402,14 +401,16 @@ function render() {
     fragment.append(empty);
   }
   mapEvents = visible;
-  visibleEvents = sortEvents(visible, filters.sort, userPosition);
+  listSort = filters.sort;
+  visibleEvents = sortEvents(visible, listSort, userPosition);
   renderedCount = 0;
   $('results').replaceChildren(fragment, listControls);
   appendCards();
   $('results').setAttribute('aria-busy', 'false');
   const period = bounds ? `${dateFormat.format(dateValue(bounds[0]))}–${dateFormat.format(dateValue(bounds[1]))}` : 'všechny termíny';
   const scope = [filters.region].filter(Boolean);
-  $('result-count').textContent = rangeError ? 'Opravte rozsah dat.' : `${eventCount(visible.length)} · ${[...scope, period].join(' · ')}`;
+  const sorted = { name: 'řazeno podle názvu', distance: 'řazeno nejblíž ke mně' }[listSort];
+  $('result-count').textContent = rangeError ? 'Opravte rozsah dat.' : `${eventCount(visible.length)} · ${[...scope, period, sorted].filter(Boolean).join(' · ')}`;
   updateMap();
 }
 let scrollBeforeExpand = 0;
@@ -585,7 +586,9 @@ function shareButton(button, status, eventName, link, note = () => '') {
 }
 const siteUrl = () => new URL('./', import.meta.url).href;
 shareButton($('share-site'), $('site-share-status'), 'klik-sdilet-web', siteUrl);
-shareButton($('share-selection'), $('selection-share-status'), 'klik-sdilet-vyber', () => new URL(filtersToSearch(formFilters()), siteUrl()).href, () => userPosition ? ' Nezahrnuje vaši polohu ani okruh okolí.' : '');
+// A position never travels in links, so a shared nearest-first order could not be restored.
+const sharedFilters = () => { const filters = formFilters(); return filters.sort === 'distance' ? { ...filters, sort: 'date' } : filters; };
+shareButton($('share-selection'), $('selection-share-status'), 'klik-sdilet-vyber', () => new URL(filtersToSearch(sharedFilters()), siteUrl()).href, () => !userPosition ? '' : $('sort').value === 'distance' ? ' Nezahrnuje vaši polohu, okruh okolí ani řazení podle vzdálenosti.' : ' Nezahrnuje vaši polohu ani okruh okolí.');
 $('filters').addEventListener('reset', event => {
   event.preventDefault();
   $('search').value = '';
