@@ -2250,3 +2250,43 @@ test('the selection link button shares or copies only the current filters with a
     assert.deepEqual(errors, []);
   }, { mobile, base: '/kam-na-advent/?utm_source=private#akce=nic' });
 });
+test('the selection link waits for loaded filters, names the omitted location and ignores late shares of an old selection', async () => {
+  await app(async (page, errors) => {
+    const button = page.locator('#share-selection');
+    assert.equal(await button.isDisabled(), true);
+    await page.waitForSelector('.load-error');
+    assert.equal(await button.isDisabled(), true);
+    assert.deepEqual(errors, []);
+  }, { responseStatus: 503 });
+  await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    const button = page.locator('#share-selection'), status = page.locator('#selection-share-status');
+    assert.equal(await button.isDisabled(), false);
+    assert.notEqual(await status.evaluate(n => getComputedStyle(n).display), 'none');
+    await page.evaluate(() => {
+      window.copies = [];
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => window.copies.push(text) } });
+    });
+    await page.locator('#period').selectOption('custom');
+    await page.locator('#date-from').fill('2026-12-10');
+    await page.locator('#date-to').fill('2026-12-05');
+    assert.equal(await button.isDisabled(), true);
+    await page.locator('button[type=reset]').click();
+    assert.equal(await button.isDisabled(), false);
+    await page.locator('#locate-user').click();
+    await geoSuccess(page);
+    await page.waitForSelector('.user-location-marker');
+    await button.click();
+    await page.waitForFunction(() => window.copies.length === 1);
+    assert.equal(await status.innerText(), 'Odkaz zkopírován. Nezahrnuje vaši polohu ani okruh okolí.');
+    assert.equal(await page.evaluate(() => window.copies[0]), `${origin}/kam-na-advent/`);
+    await page.evaluate(() => Object.defineProperty(navigator, 'share', { configurable: true, value: () => new Promise(resolve => { window.finishShare = resolve; }) }));
+    await button.click();
+    await page.locator('#category').selectOption('strom');
+    await page.evaluate(() => window.finishShare());
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    assert.equal(await status.innerText(), '');
+    assert.deepEqual(errors, []);
+  }, { geoMock: true });
+});

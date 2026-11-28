@@ -365,10 +365,6 @@ function render() {
   $('date-range').hidden = !customDates;
   for (const id of ['date-from', 'date-to']) $(id).disabled = !customDates;
   const filters = formFilters();
-  const search = filtersToSearch(filters, location.search);
-  if (search !== location.search) {
-    try { history.replaceState(history.state, '', `${location.pathname}${search}${location.hash}`); } catch { /* Safari throttles rapid history updates; filtering still works. */ }
-  }
   let visible = [], bounds = null, rangeError = '';
   try {
     if (customDates && ['date-from', 'date-to'].some(id => $(id).validity.badInput)) throw new RangeError('Zadejte platné datum.');
@@ -387,7 +383,12 @@ function render() {
   const filterKey = JSON.stringify([filters, userPosition?.lat, userPosition?.lon, $('nearby-radius').value, rangeError]);
   if (filterKey === lastFilterKey) return;
   lastFilterKey = filterKey;
+  const search = filtersToSearch(filters, location.search);
+  if (search !== location.search) {
+    try { history.replaceState(history.state, '', `${location.pathname}${search}${location.hash}`); } catch { /* Safari throttles rapid history updates; filtering still works. */ }
+  }
   $('selection-share-status').replaceChildren();
+  $('share-selection').disabled = Boolean(rangeError);
   listLimit = LIST_BATCH;
   const fragment = document.createDocumentFragment();
   if (!visible.length) {
@@ -555,7 +556,7 @@ $('weekend-cta')?.addEventListener('click', () => {
   setView('list');
   document.querySelector('.results-toolbar').scrollIntoView({ block: 'start' });
 });
-function shareButton(button, status, eventName, link) {
+function shareButton(button, status, eventName, link, note = () => '') {
   let sharing = false;
   button?.addEventListener('click', async () => {
     if (sharing) return;
@@ -566,9 +567,9 @@ function shareButton(button, status, eventName, link) {
     try {
       if (nativeShare) await navigator.share({ title: document.title, url });
       else await navigator.clipboard.writeText(url);
-      status.textContent = nativeShare ? 'Odkaz předán ke sdílení.' : 'Odkaz zkopírován.';
+      if (link() === url) status.textContent = (nativeShare ? 'Odkaz předán ke sdílení.' : 'Odkaz zkopírován.') + note();
     } catch (error) {
-      if (!(nativeShare && error?.name === 'AbortError')) {
+      if (link() === url && !(nativeShare && error?.name === 'AbortError')) {
         const manual = el('a', url);
         manual.href = url;
         status.append(document.createTextNode('Sdílení není dostupné. Zkopírujte odkaz ručně: '), manual);
@@ -578,7 +579,7 @@ function shareButton(button, status, eventName, link) {
 }
 const siteUrl = () => new URL('./', import.meta.url).href;
 shareButton($('share-site'), $('site-share-status'), 'klik-sdilet-web', siteUrl);
-shareButton($('share-selection'), $('selection-share-status'), 'klik-sdilet-vyber', () => new URL(filtersToSearch(formFilters()), siteUrl()).href);
+shareButton($('share-selection'), $('selection-share-status'), 'klik-sdilet-vyber', () => new URL(filtersToSearch(formFilters()), siteUrl()).href, () => userPosition ? ' Nezahrnuje vaši polohu ani okruh okolí.' : '');
 $('filters').addEventListener('reset', event => {
   event.preventDefault();
   $('search').value = '';
@@ -607,6 +608,7 @@ async function load() {
   eventsLoaded = false;
   lastFilterKey = undefined;
   $('locate-user').disabled = true;
+  $('share-selection').disabled = true;
   for (const control of $('filters').elements) control.disabled = true;
   $('results').setAttribute('aria-busy', 'true');
   $('results').replaceChildren(el('p', 'Načítáme adventní akce…', 'state-message'));
