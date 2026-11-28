@@ -2331,6 +2331,7 @@ test('sorting reorders only the list, follows the address and offers nearest onl
     await geoSuccess(page);
     assert.equal(await nearest.isDisabled(), false);
     assert.equal(await hint.isVisible(), false);
+    assert.equal(await sort.getAttribute('aria-describedby'), null);
     await sort.selectOption('distance');
     assert.deepEqual(await cardIds(page), ['fixture-b', 'fixture-c', 'fixture-a']);
     assert.deepEqual(searchEntries(page), [['utm_source', 'x'], ['razeni', 'vzdalenost']]);
@@ -2349,6 +2350,7 @@ test('sorting reorders only the list, follows the address and offers nearest onl
     assert.doesNotMatch(await page.locator('#result-count').innerText(), /řazeno/);
     assert.equal(await nearest.isDisabled(), true);
     assert.equal(await hint.isVisible(), true);
+    assert.equal(await sort.getAttribute('aria-describedby'), 'sort-hint');
     assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
     assert.equal(new URL(page.url()).search, '?utm_source=x');
     assert.equal(await page.evaluate(() => history.length), historyLength);

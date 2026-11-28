@@ -365,6 +365,7 @@ function render() {
   $('date-range').hidden = !customDates;
   for (const id of ['date-from', 'date-to']) $(id).disabled = !customDates;
   $('sort-hint').hidden = Boolean(userPosition);
+  if (userPosition) $('sort').removeAttribute('aria-describedby'); else $('sort').setAttribute('aria-describedby', 'sort-hint');
   $('sort').querySelector('[value=distance]').disabled = !userPosition;
   if (!userPosition && $('sort').value === 'distance') $('sort').value = 'date';
   const filters = formFilters();
