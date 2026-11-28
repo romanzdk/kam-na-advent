@@ -24,7 +24,7 @@ Sezonní mapa adventních a vánočních akcí pro **20. listopadu – 24. prosi
 - **Kalendář a navigace.** Samostatný ICS export každé akce a trasa v Google Maps; orientační polohy jsou výslovně označené. Mapový podklad na webu zůstává OpenStreetMap.
 - **Tento víkend jedním klikem.** Tlačítko v úvodu ukáže počet akcí o nejbližším víkendu v celém Česku a přepne filtr Termín. Ten nabízí také Dnes, Příštích 7 dní (dnes a šest dalších dní, včetně akcí, které do nich zasahují) a vlastní rozsah. Vedle je Sdílet mapu: systémové sdílení nebo kopírování odkazu na celý web bez filtrů.
 - **Sdílení konkrétní akce.** Klikací název má trvalý odkaz podle ID (`#akce=…`). Otevřený odkaz najde a zvýrazní kartu i po načtení dat; neexistující akce zobrazí vysvětlení. Tlačítko Sdílet použije systémové sdílení, nebo kopírování odkazu s ruční zálohou. URL neobsahuje polohu ani aktuální filtry. Náhled při sdílení zůstává společný pro celý web.
-- **Sdílitelný výběr.** Hledání, kraj, termín (i vlastní rozsah Od–Do) a typ akce se průběžně zapisují do adresy stránky (`?hledat=…&kraj=…&termin=vikend&typ=trhy`) bez nového záznamu v historii. Otevřený odkaz výběr obnoví, neplatné hodnoty tiše ignoruje a s `#akce=…` dál zvýrazní konkrétní akci. Tlačítko Kopírovat odkaz na tento výběr sdílí jen filtry, bez polohy a cizích parametrů.
+- **Sdílitelný výběr.** Hledání, kraj, termín (i vlastní rozsah Od–Do) a typ akce se průběžně zapisují do adresy stránky (`?hledat=…&kraj=…&termin=vikend&typ=trhy`) bez nového záznamu v historii. Dnes, Tento víkend a Příštích 7 dní se vyhodnotí podle dne otevření odkazu. Otevřený odkaz výběr obnoví, neplatné hodnoty tiše ignoruje a s `#akce=…` dál zvýrazní konkrétní akci. Tlačítko Kopírovat odkaz na tento výběr sdílí jen filtry, bez polohy a cizích parametrů.
 - **Viditelné pokrytí.** Sledované zdroje, poslední kontroly a položky čekající na ověření nejsou skryté.
 - **Veřejné tipy, návrhy a opravy.** Plný formulář nové akce, rychlý tip i Nahlásit chybu u každé karty. Odeslání přes web nevyžaduje GitHub účet; podněty se zveřejňují se souhlasem návštěvníka a před změnou mapy procházejí kontrolou.
 
@@ -103,7 +103,7 @@ Projekt neobchází blokované kalendáře a neslibuje obecné zpracování vše
 
 ## Kvalita a orientace v kódu
 
-**318 Python testů a 145 JavaScriptových/prohlížečových testů** pokrývá adaptéry, validaci, geografii, bezpečnou publikaci, trvalý redakční přenos, filtry včetně vlastního rozsahu dat, kalendář, mobilní rozhraní, tipy, přístupnou patičku i sdílecí metadata. Počty popisují ověřenou sadu tohoto snapshotu. Testy dat běží v CI offline; kontrola každého PR spouští i testy v Chromiu.
+**318 Python testů a 146 JavaScriptových/prohlížečových testů** pokrývá adaptéry, validaci, geografii, bezpečnou publikaci, trvalý redakční přenos, filtry včetně vlastního rozsahu dat, kalendář, mobilní rozhraní, tipy, přístupnou patičku i sdílecí metadata. Počty popisují ověřenou sadu tohoto snapshotu. Testy dat běží v CI offline; kontrola každého PR spouští i testy v Chromiu.
 
 ```text
 scripts/     sběr, adaptéry, validace a publisher
