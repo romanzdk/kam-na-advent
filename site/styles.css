@@ -122,3 +122,5 @@
 .weekend-cta:hover{background:var(--forest);text-decoration:underline}
 .weekend-cta[hidden]{display:none}
 .intro-actions .share-status{flex-basis:100%;margin:0;font-size:.75rem;color:var(--muted);overflow-wrap:anywhere}
+.share-selection{margin-top:6px;padding-inline:0;border-color:transparent;background:transparent;color:var(--forest);font-size:.78rem;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.results-toolbar .share-status{max-width:none;overflow-wrap:anywhere}

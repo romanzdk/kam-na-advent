@@ -39,6 +39,32 @@ export function filterBounds(filters = {}, now = new Date()) {
   return [from, through];
 }
 
+const FILTER_PARAMS = ['hledat', 'kraj', 'termin', 'od', 'do', 'typ'];
+const PERIOD_PARAMS = new Map([['today', 'dnes'], ['weekend', 'vikend'], ['next7', '7-dni'], ['custom', 'vlastni']]);
+export function filtersToSearch(filters = {}, currentSearch = '') {
+  const params = new URLSearchParams(currentSearch);
+  for (const key of FILTER_PARAMS) params.delete(key);
+  const custom = filters.period === 'custom';
+  for (const [key, value] of [['hledat', String(filters.query || '').trim()], ['kraj', filters.region], ['termin', PERIOD_PARAMS.get(filters.period)], ['od', custom && filters.dateFrom], ['do', custom && filters.dateTo], ['typ', filters.category]]) {
+    if (value) params.set(key, value);
+  }
+  const search = params.toString();
+  return search ? `?${search}` : '';
+}
+export function filtersFromSearch(search, regions = []) {
+  const params = new URLSearchParams(search);
+  const filters = { query: (params.get('hledat') || '').trim().slice(0, 200), period: 'all', dateFrom: '', dateTo: '', category: '', region: '' };
+  if (regions.includes(params.get('kraj'))) filters.region = params.get('kraj');
+  const category = params.get('typ');
+  if (category !== 'mixed' && Object.hasOwn(MAP_COLORS, category ?? '')) filters.category = category;
+  filters.period = [...PERIOD_PARAMS].find(([, value]) => value === params.get('termin'))?.[0] || 'all';
+  if (filters.period !== 'custom') return filters;
+  const valid = range => { try { filterBounds({ period: 'custom', ...range }); return true; } catch { return false; } };
+  for (const [key, param] of [['dateFrom', 'od'], ['dateTo', 'do']]) if (valid({ [key]: params.get(param) || '' })) filters[key] = params.get(param) || '';
+  if (!valid(filters)) filters.dateFrom = filters.dateTo = '';
+  return filters;
+}
+
 const validEventId = id => typeof id === 'string' && id.length > 0 && !/[^a-zA-Z0-9_-]/.test(id);
 export function eventIdFromHash(hash) {
   if (typeof hash !== 'string' || !hash.startsWith('#akce=')) return null;

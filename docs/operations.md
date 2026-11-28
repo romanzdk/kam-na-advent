@@ -178,7 +178,7 @@ ICS export používá `PRODID:-//Advent v Cesku//CZ` a stabilní UID ve tvaru `e
 
 ## Měření kliků (GoatCounter)
 
-Web posílá do GoatCounteru vedle návštěv i pojmenované události (`site/helpers.js` → `track`). Neobsahují ID akce, hledaný text, polohu ani obsah tipu.
+Web posílá do GoatCounteru vedle návštěv i pojmenované události (`site/helpers.js` → `track`). Název události neobsahuje ID akce, hledaný text, polohu ani obsah tipu. `count.js` ale s každou návštěvou i událostí posílá aktuální query string adresy, tedy i filtry z URL včetně hledaného textu; GoatCounter z něj ukládá jen kampaň (`utm_campaign` / `campaign`, `Query` má v `hit.go` `db:"-"`).
 
 | Událost | Kdy |
 | --- | --- |
@@ -188,6 +188,7 @@ Web posílá do GoatCounteru vedle návštěv i pojmenované události (`site/he
 | `klik-kalendar` | Do kalendáře (.ics) |
 | `klik-sdilet-akci` | Sdílet u akce |
 | `klik-sdilet-web` | Sdílet mapu |
+| `klik-sdilet-vyber` | Kopírovat odkaz na tento výběr |
 | `klik-vikend` | tlačítko Tento víkend |
 | `tip-prijat` / `hlaseni-prijato` | služba přijala tip / hlášení chyby (ne při selhání) |
 

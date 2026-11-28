@@ -1080,7 +1080,7 @@ test('nearby is opt-in, filters chronologically, keeps other filters and clears 
     assert.equal(await page.locator('.user-location-marker').count(), 0);
     assert.equal(await page.locator('#category').inputValue(), 'tvoreni');
     assert.equal(await page.locator('#nearby-radius').isVisible(), false);
-    assert.equal(page.url(), originalURL);
+    assert.equal(page.url(), `${originalURL}?typ=tvoreni`);
     assert.deepEqual(await page.evaluate(() => window.storageWrites), []);
     assert.deepEqual(errors, []);
   }, { mobile, geoMock: true });
@@ -2168,4 +2168,125 @@ test('structured event defaults to full, preserves inactive drafts and prepares 
     await page.locator('#feedback-form').screenshot({path:screenshotPath('structured-event-form-mobile-fixture.png')});
     assert.deepEqual(errors, []);
   }, {mobile:true});
+});
+
+const searchEntries = page => [...new URL(page.url()).searchParams];
+const cardIds = page => page.locator('.event-card').evaluateAll(cards => cards.map(card => card.dataset.id));
+test('shared selection links restore every filter, follow changes in place and keep foreign parameters', async () => {
+  await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    await page.evaluate(() => { window.sameDocument = true; });
+    const historyLength = await page.evaluate(() => history.length);
+    for (const [id, value] of [['search', 'dílna'], ['region', 'Plzeňský kraj'], ['category', 'tvoreni'], ['period', 'custom'], ['date-from', '2026-11-25'], ['date-to', '2026-12-01']]) assert.equal(await page.locator(`#${id}`).inputValue(), value, id);
+    assert.equal(await page.locator('#date-range').isVisible(), true);
+    assert.deepEqual(await cardIds(page), ['fixture-b']);
+    assert.match(await page.locator('#result-count').innerText(), /^1 akce · Plzeňský kraj · 25\. 11\. 2026–1\. 12\. 2026/);
+    assert.deepEqual(searchEntries(page), [['utm_source', 'x'], ['hledat', 'dílna'], ['kraj', 'Plzeňský kraj'], ['termin', 'vlastni'], ['od', '2026-11-25'], ['do', '2026-12-01'], ['typ', 'tvoreni']]);
+    await page.locator('#period').selectOption('weekend');
+    assert.deepEqual(searchEntries(page), [['utm_source', 'x'], ['hledat', 'dílna'], ['kraj', 'Plzeňský kraj'], ['termin', 'vikend'], ['typ', 'tvoreni']]);
+    await page.locator('#search').fill('');
+    await page.locator('#category').selectOption('');
+    assert.deepEqual(searchEntries(page), [['utm_source', 'x'], ['kraj', 'Plzeňský kraj'], ['termin', 'vikend']]);
+    await page.locator('button[type=reset]').click();
+    assert.equal(new URL(page.url()).search, '?utm_source=x');
+    assert.equal(new URL(page.url()).pathname, '/kam-na-advent/');
+    assert.equal(await page.evaluate(() => history.length), historyLength);
+    assert.equal(await page.evaluate(() => window.sameDocument), true);
+    assert.deepEqual(errors, []);
+  }, { data: regionalFixture, base: '/kam-na-advent/?utm_source=x&hledat=d%C3%ADlna&kraj=Plze%C5%88sk%C3%BD+kraj&termin=vlastni&od=2026-11-25&do=2026-12-01&typ=tvoreni' });
+});
+test('invalid shared values are ignored and an event fragment still wins over shared filters', async () => {
+  await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    for (const [id, value] of [['search', ''], ['region', ''], ['category', ''], ['period', 'custom'], ['date-from', ''], ['date-to', '2026-12-01']]) assert.equal(await page.locator(`#${id}`).inputValue(), value, id);
+    assert.equal(await page.locator('#date-range-error').isVisible(), false);
+    assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b']);
+    assert.deepEqual(searchEntries(page), [['termin', 'vlastni'], ['do', '2026-12-01']]);
+    assert.deepEqual(errors, []);
+  }, { data: regionalFixture, base: '/?kraj=Mars&typ=__proto__&termin=vlastni&od=2026-13-01&do=2026-12-01&hledat=%20' });
+  await app(async (page, errors) => {
+    await page.waitForSelector('[data-id="e-b"].selected', { timeout: 3000 });
+    assert.equal(await page.locator('#category').inputValue(), '');
+    assert.equal(await page.locator('#region').inputValue(), 'Plzeňský kraj');
+    assert.equal(await page.locator('[data-id="e-b"]').evaluate(n => n === document.activeElement), true);
+    assert.equal(new URL(page.url()).hash, '#akce=e-b');
+    assert.deepEqual(searchEntries(page), [['kraj', 'Plzeňský kraj']]);
+    assert.equal(await page.locator('[data-id="e-b"] h3 a').getAttribute('href'), `${origin}/kam-na-advent/#akce=e-b`);
+    assert.deepEqual(errors, []);
+  }, { data: { ...regionalFixture, events: regionalFixture.events.map(event => ({ ...event, id: event.id.replace('fixture-', 'e-') })) }, base: '/kam-na-advent/?typ=strom&kraj=Plze%C5%88sk%C3%BD+kraj#akce=e-b', delay: 100 });
+});
+test('the selection link button shares or copies only the current filters with an announced status', async () => {
+  for (const mobile of [false, true]) await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    await page.evaluate(() => {
+      window.tracked = []; window.copies = [];
+      window.goatcounter = { count: value => window.tracked.push(value.path) };
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => window.copies.push(text) } });
+    });
+    const button = page.getByRole('button', { name: 'Kopírovat odkaz na tento výběr', exact: true });
+    const status = page.locator('#selection-share-status');
+    assert.equal(await status.getAttribute('role'), 'status');
+    const box = await button.boundingBox();
+    assert(box.height >= 44, JSON.stringify(box));
+    await page.locator('#category').selectOption('strom');
+    await button.click();
+    await page.waitForFunction(() => window.copies.length === 1);
+    assert.deepEqual(await page.evaluate(() => window.copies), [`${origin}/kam-na-advent/?typ=strom`]);
+    assert.equal(await status.innerText(), 'Odkaz zkopírován.');
+    await page.locator('#search').fill('strom');
+    assert.equal(await status.innerText(), '');
+    await page.evaluate(() => Object.defineProperty(navigator, 'share', { configurable: true, value: data => { window.shared = data; return Promise.resolve(); } }));
+    await button.click();
+    await page.waitForFunction(() => window.shared);
+    assert.deepEqual(await page.evaluate(() => window.shared), { title: 'Kam na advent — adventní akce v Česku 2026', url: `${origin}/kam-na-advent/?hledat=strom&typ=strom` });
+    assert.equal(await status.innerText(), 'Odkaz předán ke sdílení.');
+    await page.evaluate(() => Object.defineProperty(navigator, 'share', { configurable: true, value: () => Promise.reject(new Error('blocked')) }));
+    await button.click();
+    await page.waitForFunction(() => document.querySelector('#selection-share-status a'));
+    assert.equal(await status.locator('a').getAttribute('href'), `${origin}/kam-na-advent/?hledat=strom&typ=strom`);
+    assert.deepEqual(await page.evaluate(() => window.tracked), ['klik-sdilet-vyber', 'klik-sdilet-vyber', 'klik-sdilet-vyber']);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.deepEqual(errors, []);
+  }, { mobile, base: '/kam-na-advent/?utm_source=private#akce=nic' });
+});
+test('the selection link waits for loaded filters, names the omitted location and ignores late shares of an old selection', async () => {
+  await app(async (page, errors) => {
+    const button = page.locator('#share-selection');
+    assert.equal(await button.isDisabled(), true);
+    await page.waitForSelector('.load-error');
+    assert.equal(await button.isDisabled(), true);
+    assert.deepEqual(errors, []);
+  }, { responseStatus: 503 });
+  await app(async (page, errors) => {
+    await page.waitForSelector('.event-card');
+    const button = page.locator('#share-selection'), status = page.locator('#selection-share-status');
+    assert.equal(await button.isDisabled(), false);
+    assert.notEqual(await status.evaluate(n => getComputedStyle(n).display), 'none');
+    await page.evaluate(() => {
+      window.copies = [];
+      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => window.copies.push(text) } });
+    });
+    await page.locator('#period').selectOption('custom');
+    await page.locator('#date-from').fill('2026-12-10');
+    await page.locator('#date-to').fill('2026-12-05');
+    assert.equal(await button.isDisabled(), true);
+    await page.locator('button[type=reset]').click();
+    assert.equal(await button.isDisabled(), false);
+    await page.locator('#locate-user').click();
+    await geoSuccess(page);
+    await page.waitForSelector('.user-location-marker');
+    await button.click();
+    await page.waitForFunction(() => window.copies.length === 1);
+    assert.equal(await status.innerText(), 'Odkaz zkopírován. Nezahrnuje vaši polohu ani okruh okolí.');
+    assert.equal(await page.evaluate(() => window.copies[0]), `${origin}/kam-na-advent/`);
+    await page.evaluate(() => Object.defineProperty(navigator, 'share', { configurable: true, value: () => new Promise(resolve => { window.finishShare = resolve; }) }));
+    await button.click();
+    await page.locator('#category').selectOption('strom');
+    await page.evaluate(() => window.finishShare());
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    assert.equal(await status.innerText(), '');
+    assert.deepEqual(errors, []);
+  }, { geoMock: true });
 });
