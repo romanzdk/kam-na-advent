@@ -15,7 +15,7 @@ let coverageRegions = [];
 let eventsLoaded = false;
 let visibleEvents = [];
 const LIST_BATCH = 20;
-let listLimit = LIST_BATCH, renderedCount = 0, lastFilterKey, lastMapKey, mapEvents = [];
+let listLimit = LIST_BATCH, renderedCount = 0, lastFilterKey, lastMapKey, mapEvents = [], listSort = 'date';
 const listControls = el('div', null, 'list-controls');
 const listCount = el('p');
 listCount.id = 'list-count';
@@ -37,7 +37,7 @@ function appendCards() {
   const fragment = document.createDocumentFragment();
   let month = visibleEvents[renderedCount - 1]?.date.slice(0, 7);
   for (const event of visibleEvents.slice(renderedCount, listLimit)) {
-    if ($('sort').value === 'date' && event.date.slice(0, 7) !== month) {
+    if (listSort === 'date' && event.date.slice(0, 7) !== month) {
       month = event.date.slice(0, 7);
       fragment.append(el('h2', monthFormat.format(dateValue(event.date)), 'month-heading'));
     }
@@ -365,7 +365,9 @@ function render() {
   $('date-range').hidden = !customDates;
   for (const id of ['date-from', 'date-to']) $(id).disabled = !customDates;
   // Nearest-first needs a known position, which never comes from the URL.
-  $('sort').querySelector('[value="distance"]').disabled = !userPosition;
+  const nearest = $('sort').querySelector('[value="distance"]');
+  nearest.disabled = !userPosition;
+  nearest.textContent = userPosition ? 'Nejblíž ke mně' : 'Nejblíž ke mně (zapněte Akce v mém okolí)';
   if (!userPosition && $('sort').value === 'distance') $('sort').value = 'date';
   const filters = formFilters();
   let visible = [], bounds = null, rangeError = '';
@@ -402,7 +404,8 @@ function render() {
     empty.append(el('h3', rangeError ? 'Zkontrolujte rozsah dat' : 'Žádná akce pro tento výběr'), el('p', rangeError || (emptyRegion ? 'Pro tento kraj zatím nemáme publikované akce. Neznamená to, že se zde nic nekoná. Přehled má neúplné pokrytí.' : userPosition ? 'Žádné akce ve zvoleném okruhu a filtrech; přehled má neúplné pokrytí. Zkuste větší okruh nebo jiné filtry.' : 'Zkuste jiný termín, obec nebo zrušte filtry.')));
     fragment.append(empty);
   }
-  visibleEvents = sortEvents(visible, sort, userPosition);
+  listSort = sort;
+  visibleEvents = sort === 'date' ? visible : sortEvents(visible, sort, userPosition); // filterEvents already returns date order.
   renderedCount = 0;
   $('results').replaceChildren(fragment, listControls);
   appendCards();

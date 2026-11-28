@@ -2200,7 +2200,7 @@ test('sorting reorders only the list, keeps month headings for date order and le
     await page.waitForSelector('.map-marker');
     const sort = page.getByLabel('Řadit', { exact: true });
     assert.equal(await sort.evaluate(n => n.tagName), 'SELECT');
-    assert.deepEqual(await sort.locator('option').evaluateAll(nodes => nodes.map(n => [n.value, n.textContent, n.disabled])), [['date', 'Podle data', false], ['distance', 'Nejblíž ke mně', true], ['name', 'Podle názvu', false]]);
+    assert.deepEqual(await sort.locator('option').evaluateAll(nodes => nodes.map(n => [n.value, n.textContent, n.disabled])), [['date', 'Podle data', false], ['distance', 'Nejblíž ke mně (zapněte Akce v mém okolí)', true], ['name', 'Podle názvu', false]]);
     assert.equal(await sort.inputValue(), 'date');
     assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
     assert.equal(await page.locator('.month-heading').count(), 2);
@@ -2214,6 +2214,15 @@ test('sorting reorders only the list, keeps month headings for date order and le
     assert.deepEqual(searchEntries(page), [['razeni', 'nazev']]);
     assert.equal(await page.evaluate(() => window.firstMarker.isConnected && document.querySelector('.map-marker') === window.firstMarker), true, 'sorting alone does not rebuild markers');
     assert.equal(await page.locator('#map-count').innerText(), mapCount);
+    await page.locator('#category').selectOption('tvoreni');
+    await page.locator('#category').selectOption('');
+    const popupOrder = async () => {
+      await page.locator('.map-marker[aria-label^="Beroun"]').click();
+      const order = await page.locator('.leaflet-popup .popup-event').allInnerTexts();
+      await page.keyboard.press('Escape');
+      return order;
+    };
+    assert.deepEqual((await popupOrder()).map(text => text.slice(0, 10)), ['28. 11. 20', '5. 12. 202'], 'map popups keep date order under name sort after a filter change');
     await sort.selectOption('date');
     assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
     assert.equal(await page.locator('.month-heading').count(), 2);
@@ -2252,6 +2261,7 @@ test('nearest-first needs a known position, never writes it to the URL and ends 
     await geoSuccess(page);
     await page.waitForSelector('#clear-location:not([hidden])');
     assert.equal(await distance.evaluate(n => n.disabled), false);
+    assert.equal(await distance.textContent(), 'Nejblíž ke mně');
     assert.equal(await sort.inputValue(), 'date', 'location alone does not change the order');
     await sort.selectOption('distance');
     assert.deepEqual(await cardIds(page), ['fixture-b', 'fixture-c', 'fixture-a']);
@@ -2259,6 +2269,7 @@ test('nearest-first needs a known position, never writes it to the URL and ends 
     await page.locator('#clear-location').click();
     assert.equal(await sort.inputValue(), 'date');
     assert.equal(await distance.evaluate(n => n.disabled), true);
+    assert.equal(await distance.textContent(), 'Nejblíž ke mně (zapněte Akce v mém okolí)');
     assert.deepEqual(await cardIds(page), ['fixture-a', 'fixture-b', 'fixture-c']);
     assert.equal(new URL(page.url()).search, '');
     await page.locator('#locate-user').click();
