@@ -28,9 +28,9 @@
   <meta name="twitter:image:alt" content="Kam na advent 2026: sezonní mapa veřejných akcí, 20. listopadu až 24. prosince.">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./vendor/leaflet.css">
-  <link rel="stylesheet" href="./styles.css?v=vyber-1">
-  <script type="module" src="./app.js?v=vyber-1"></script>
-  <script type="module" src="./feedback.js?v=vyber-1"></script>
+  <link rel="stylesheet" href="./styles.css?v=razeni-1">
+  <script type="module" src="./app.js?v=razeni-1"></script>
+  <script type="module" src="./feedback.js?v=razeni-1"></script>
   <script data-goatcounter="https://kamnaadvent.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -71,6 +71,7 @@
       </details>
       <p id="location-hint">Orientační okruh vzdušnou čarou; některé akce mají jen střed obce. Poloha se neukládá. OpenStreetMap při načítání mapy získá informaci o prohlížené oblasti.</p>
     </div>
+    <div class="sort-control"><label for="sort">Řadit</label><select id="sort" name="sort" form="filters" aria-controls="results" aria-describedby="sort-hint"><option value="date">Podle data</option><option value="distance" disabled>Nejblíž ke mně</option><option value="name">Podle názvu</option></select><p id="sort-hint">Nejblíž ke mně půjde vybrat po kliknutí na Akce v mém okolí.</p></div>
     <div class="explore-layout" id="explore" data-view="list">
       <section class="results" id="results" aria-labelledby="results-heading" tabindex="-1" aria-busy="true"><p class="state-message">Načítáme adventní akce…</p></section>
       <aside class="map-panel" id="map-panel" aria-label="Mapa akcí"><div class="map-heading"><h2>Mapa výběru</h2><span id="map-count"></span><button id="map-expand" class="map-expand" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="icon-grow" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/><path class="icon-shrink" d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><span>Zvětšit mapu</span></button></div><ul id="map-legend" class="map-legend" aria-label="Barvy podle typu akce"></ul><div id="map" aria-label="Interaktivní mapa míst konání"></div><p id="map-notice" class="map-notice" role="status">Mapa se načítá. Všechny akce najdete i v seznamu.</p><p class="map-caption">Body ve středu obce jsou pouze orientační. Přesné místo ověřte u pořadatele.</p></aside>

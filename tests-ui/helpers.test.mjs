@@ -238,7 +238,7 @@ test('filters become a readable query that keeps foreign parameters and omits de
 
 test('shared queries restore only valid filters and silently drop the rest', () => {
   assert.equal(typeof helpers.filtersFromSearch, 'function');
-  const empty = { query: '', period: 'all', dateFrom: '', dateTo: '', category: '', region: '' };
+  const empty = { query: '', period: 'all', dateFrom: '', dateTo: '', category: '', region: '', sort: 'date' };
   const regions = ['Zlínský kraj', 'Středočeský kraj'];
   assert.deepEqual(helpers.filtersFromSearch('', regions), empty);
   assert.deepEqual(helpers.filtersFromSearch('?hledat=+trhy+&kraj=Zl%C3%ADnsk%C3%BD+kraj&termin=vikend&typ=trhy&utm_source=x', regions), { ...empty, query: 'trhy', region: 'Zlínský kraj', period: 'weekend', category: 'trhy' });
@@ -260,8 +260,46 @@ test('shared queries restore only valid filters and silently drop the rest', () 
 
 test('a shared selection survives the round trip and keeps the same results', () => {
   const regions = ['Středočeský kraj'];
-  const filters = { query: 'dílna', region: 'Středočeský kraj', period: 'custom', dateFrom: '2026-11-25', dateTo: '2026-12-01', category: 'tvoreni' };
+  const filters = { query: 'dílna', region: 'Středočeský kraj', period: 'custom', dateFrom: '2026-11-25', dateTo: '2026-12-01', category: 'tvoreni', sort: 'name' };
   assert.deepEqual(helpers.filtersFromSearch(helpers.filtersToSearch(filters), regions), filters);
   const events = [event('match', '2026-11-28', null, { title: 'Vánoční dílna', category: 'tvoreni', region: 'Středočeský kraj' }), event('other', '2026-11-28', null, { category: 'tvoreni', region: 'Středočeský kraj' })];
   assert.deepEqual(helpers.filterEvents(events, helpers.filtersFromSearch(helpers.filtersToSearch(filters), regions)).map(e => e.id), ['match']);
+});
+
+test('sort choice is written as razeni without the default and restored only from known values', () => {
+  assert.equal(helpers.filtersToSearch({ sort: 'date' }), '');
+  assert.equal(helpers.filtersToSearch({ sort: 'name', category: 'trhy' }), '?typ=trhy&razeni=nazev');
+  assert.equal(helpers.filtersToSearch({ sort: 'distance' }, '?razeni=nazev&utm_source=x'), '?utm_source=x&razeni=vzdalenost');
+  assert.equal(helpers.filtersToSearch({ sort: '__proto__' }, '?razeni=nazev'), '');
+  assert.equal(helpers.filtersFromSearch('?razeni=nazev').sort, 'name');
+  assert.equal(helpers.filtersFromSearch('?razeni=vzdalenost&termin=vikend').sort, 'distance');
+  for (const search of ['', '?razeni=', '?razeni=name', '?razeni=datum', '?razeni=NAZEV', '?razeni=constructor', '?razeni=nazev%20']) assert.equal(helpers.filtersFromSearch(search).sort, 'date', search);
+});
+test('date sort keeps the chronological order and never mutates the input', () => {
+  assert.equal(typeof helpers.sortEvents, 'function');
+  const events = [event('later', '2026-12-20'), event('unknown', '2026-11-20'), event('early', '2026-11-20', '16:00')];
+  for (const sort of ['date', undefined, 'bogus']) assert.deepEqual(helpers.sortEvents(events, sort).map(e => e.id), ['early', 'unknown', 'later'], sort);
+  assert.equal(events[0].id, 'later');
+  assert.notEqual(helpers.sortEvents(events, 'date'), events);
+});
+test('name sort follows the Czech alphabet, numbers naturally and ignores leading quotes', () => {
+  const titles = ['Žatec', 'Hradec', 'Chrudim', 'Čáslav', 'Cvikov', 'řemesla', 'Rakovník', '„Koncert“', '10. jarmark', '2. jarmark', 'Šperky', 'Sáňky'];
+  const events = titles.map((title, i) => event(`e${i}`, '2026-12-01', null, { title }));
+  assert.deepEqual(helpers.sortEvents(events, 'name').map(e => e.title), ['2. jarmark', '10. jarmark', 'Cvikov', 'Čáslav', 'Hradec', 'Chrudim', '„Koncert“', 'Rakovník', 'řemesla', 'Sáňky', 'Šperky', 'Žatec']);
+  const same = [event('b', '2026-12-05', null, { title: 'Trh' }), event('a', '2026-11-28', '10:00', { title: 'Trh' })];
+  assert.deepEqual(helpers.sortEvents(same, 'name').map(e => e.id), ['a', 'b']);
+  assert.equal(events[0].title, 'Žatec');
+});
+test('distance sort puts the nearest first, ties by date, unmapped last, and needs a valid position', () => {
+  const home = { lat: 50, lon: 14 };
+  const events = [
+    event('far', '2026-11-20', null, { location: { lat: 50, lon: 15 } }),
+    event('unmapped', '2026-11-21'),
+    event('near-late', '2026-12-10', null, { location: { lat: 50, lon: 14.1 } }),
+    event('near-early', '2026-11-28', null, { location: { lat: 50, lon: 14.1 } }),
+    event('here', '2026-12-24', null, { location: { lat: 50, lon: 14 } })
+  ];
+  assert.deepEqual(helpers.sortEvents(events, 'distance', home).map(e => e.id), ['here', 'near-early', 'near-late', 'far', 'unmapped']);
+  for (const position of [null, undefined, {}, { lat: NaN, lon: 14 }, { lat: 91, lon: 14 }]) assert.deepEqual(helpers.sortEvents(events, 'distance', position).map(e => e.id), ['far', 'unmapped', 'near-early', 'near-late', 'here'], JSON.stringify(position));
+  assert.equal(events[0].id, 'far');
 });
