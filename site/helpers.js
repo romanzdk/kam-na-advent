@@ -39,13 +39,14 @@ export function filterBounds(filters = {}, now = new Date()) {
   return [from, through];
 }
 
-const FILTER_PARAMS = ['hledat', 'kraj', 'termin', 'od', 'do', 'typ'];
+const FILTER_PARAMS = ['hledat', 'kraj', 'termin', 'od', 'do', 'typ', 'razeni'];
 const PERIOD_PARAMS = new Map([['today', 'dnes'], ['weekend', 'vikend'], ['next7', '7-dni'], ['custom', 'vlastni']]);
+const SORT_PARAMS = new Map([['name', 'nazev'], ['distance', 'vzdalenost']]);
 export function filtersToSearch(filters = {}, currentSearch = '') {
   const params = new URLSearchParams(currentSearch);
   for (const key of FILTER_PARAMS) params.delete(key);
   const custom = filters.period === 'custom';
-  for (const [key, value] of [['hledat', String(filters.query || '').trim()], ['kraj', filters.region], ['termin', PERIOD_PARAMS.get(filters.period)], ['od', custom && filters.dateFrom], ['do', custom && filters.dateTo], ['typ', filters.category]]) {
+  for (const [key, value] of [['hledat', String(filters.query || '').trim()], ['kraj', filters.region], ['termin', PERIOD_PARAMS.get(filters.period)], ['od', custom && filters.dateFrom], ['do', custom && filters.dateTo], ['typ', filters.category], ['razeni', SORT_PARAMS.get(filters.sort)]]) {
     if (value) params.set(key, value);
   }
   const search = params.toString();
@@ -53,7 +54,7 @@ export function filtersToSearch(filters = {}, currentSearch = '') {
 }
 export function filtersFromSearch(search, regions = []) {
   const params = new URLSearchParams(search);
-  const filters = { query: (params.get('hledat') || '').trim().slice(0, 200), period: 'all', dateFrom: '', dateTo: '', category: '', region: '' };
+  const filters = { query: (params.get('hledat') || '').trim().slice(0, 200), period: 'all', dateFrom: '', dateTo: '', category: '', region: '', sort: [...SORT_PARAMS].find(([, value]) => value === params.get('razeni'))?.[0] || 'date' };
   if (regions.includes(params.get('kraj'))) filters.region = params.get('kraj');
   const category = params.get('typ');
   if (category !== 'mixed' && Object.hasOwn(MAP_COLORS, category ?? '')) filters.category = category;
@@ -88,12 +89,22 @@ export function safeHttps(value) {
   } catch { return null; }
 }
 
+const validPoint = point => Boolean(point) && Number.isFinite(point.lat) && Number.isFinite(point.lon) && Math.abs(point.lat) <= 90 && Math.abs(point.lon) <= 180;
 export function distanceKm(from, to) {
-  const valid = point => point && Number.isFinite(point.lat) && Number.isFinite(point.lon) && Math.abs(point.lat) <= 90 && Math.abs(point.lon) <= 180;
-  if (!valid(from) || !valid(to)) return Infinity;
+  if (!validPoint(from) || !validPoint(to)) return Infinity;
   const rad = value => value * Math.PI / 180;
   const a = Math.sin(rad(to.lat - from.lat) / 2) ** 2 + Math.cos(rad(from.lat)) * Math.cos(rad(to.lat)) * Math.sin(rad(to.lon - from.lon) / 2) ** 2;
   return 6371.0088 * 2 * Math.asin(Math.sqrt(Math.min(1, a)));
+}
+const collator = new Intl.Collator('cs', { numeric: true });
+const dayKey = event => `${event.date} ${event.startTime || '99:99'}`;
+// ISO dates and HH:MM times compare correctly as plain strings; titles use the shared Czech collator.
+const byDate = (a, b) => dayKey(a) < dayKey(b) ? -1 : dayKey(a) > dayKey(b) ? 1 : collator.compare(a.title, b.title);
+// Sorts a copy; distances are computed once, and events without a place come last.
+export function sortEvents(events, sort = 'date', position = null) {
+  if (sort === 'name') return [...events].sort((a, b) => collator.compare(a.title, b.title) || byDate(a, b));
+  if (sort !== 'distance' || !validPoint(position)) return [...events].sort(byDate);
+  return events.map(event => [event, distanceKm(position, event.location)]).sort(([a, x], [b, y]) => (x === y ? 0 : x - y) || byDate(a, b)).map(([event]) => event);
 }
 export function nearbyEvents(events, position, radiusKm) {
   if (!Number.isFinite(radiusKm) || radiusKm < 0) return [];
@@ -186,5 +197,5 @@ export function filterEvents(events, filters = {}, now = new Date()) {
     (!filters.category || event.category === filters.category) &&
     (!query || normalize([event.title, event.town, event.venue, event.description, ...(event.notes || [])].join(' ')).includes(query)) &&
     (!bounds || (event.date <= bounds[1] && (event.endDate || event.date) >= bounds[0]))
-  ).sort((a, b) => `${a.date} ${a.startTime || '99:99'}`.localeCompare(`${b.date} ${b.startTime || '99:99'}`) || a.title.localeCompare(b.title, 'cs'));
+  ).sort(byDate);
 }
