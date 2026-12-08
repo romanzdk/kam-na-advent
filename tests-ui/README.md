@@ -47,6 +47,6 @@ The first calendar implementation required a test correction to unfold RFC line 
 
 Primary surface: **Explore**. Warm paper/forest palette, Georgia editorial headings, deliberately compact humanist sans metadata, list rules instead of SaaS tiles, no external font or analytics. Visual audit found and fixed mobile wordmark wrapping and undersized input type. Anti-template check: no gradients, feature grid, accent rails, glass, oversized statistics, icon toppers or centered marketing hero.
 
-## Remaining integration boundary
+## Integration boundary
 
-The parent task supplies the public schema-v1 `events.json`, validates real source accuracy and deploys the static `site/` directory. The frontend rejects malformed/duplicate essential event records, inserts event content through DOM text nodes, and accepts only credential-free HTTPS outbound URLs. No service worker is registered.
+The collector generates the public schema-v1 `site/events.json`. The Pages workflow validates and deploys `site/`. The frontend rejects malformed/duplicate essential event records, inserts event content through DOM text nodes, and accepts only credential-free HTTPS outbound URLs. No service worker is registered.

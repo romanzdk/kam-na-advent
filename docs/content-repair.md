@@ -2,7 +2,7 @@
 
 ## Co je a není importováno
 
-`data/reviewed-events.json` je verzovaný, reprodukovatelný snapshot **51 již veřejných záznamů**. Zachovává všechny původní veřejné hodnoty včetně stabilních ID, dat důkazů, neznámých hodin, podmínek účasti, geodat a celého intervalu výstavy do 31. prosince. Jediným doplněným polem každé akce je výslovně přezkoumaný `region: Středočeský kraj`. Osm původních popisů je delších než 200 znaků; jejich důležité podmínky se nezkracují.
+`data/reviewed-events.json` je verzovaný snapshot veřejných záznamů. Původní přenos zachoval u **51 záznamů** všechny veřejné hodnoty včetně stabilních ID, dat důkazů, neznámých hodin, podmínek účasti, geodat a celého intervalu výstavy do 31. prosince. U každé akce doplnil pouze ověřený `region: Středočeský kraj`. Osm popisů z původního přenosu je delších než 200 znaků; jejich důležité podmínky se nezkracují.
 
 Nečte se soukromý kalendář, nedoplňují se kalendářní identifikátory, účastníci ani kontakty. Snapshot není prohlášen za nové živé ověření jednotlivých pořadatelských stránek. Adaptér rovněž neobchází zákaz načítání sociálních sítí nebo PDF: pouze přenáší schválená veřejná fakta a primární odkazy.
 
@@ -46,7 +46,7 @@ Kořen i položky mají uzavřenou množinu polí. Příchozí akce smějí mít
 
 ## Limity, provoz a ověření
 
-Výchozí limit běžného zdroje je dál 2 výpisy / 14 detailů. Konfigurace dovoluje nejvýše 4 / 40, validovaná před načítáním. Telč, Humpolec a Hranice mají 40 detailů; Jilemnice, Hořovice, Třeboň, Nejdek a Radotín 4 výpisy. Nezvyšuje se rozpočet ostatních zdrojů. Veřejné efektivní limity se generují z konfigurace. Podproces sběru v publisheru má 1800 s místo 600 s; plánovač, zámek a publikační Git ochrany se nemění.
+Výchozí limity a výjimky pro jednotlivé adaptéry popisuje [dokumentace sběrače](../scripts/COLLECTOR.md#objevování-a-http). Podproces sběru má v publisheru časový limit 3600 s.
 
 Přenosné offline regresní příkazy:
 
