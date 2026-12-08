@@ -92,6 +92,27 @@ Běžná aktualizace je deterministická, **bez LLM volání**. Python běží n
 
 [Architektura ve větším formátu](docs/architecture.html) · [Sběrač a formáty zdrojů](scripts/COLLECTOR.md) · [Provoz, validace a obnova](docs/operations.md)
 
+## Místní vývoj a kontroly
+
+Sběrač ani web nepotřebují žádné Python balíčky, stačí standardní knihovna. Prohlížečové testy potřebují Node.js a Playwright.
+
+```sh
+# Python testy (offline)
+python3 -m unittest discover -s tests -v
+
+# Kontrola publikovaných souborů
+python3 scripts/validate_public.py site
+
+# Náhled webu na http://127.0.0.1:8000/ bez sběru a změny dat
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+
+# Testy rozhraní; první spuštění stáhne Chromium
+npm install --prefix tests-ui
+(cd tests-ui && npx playwright install chromium && npm test)
+```
+
+Nasazení: push do `main` spustí workflow `deploy.yml` (testy, validace a publikace `site/` na GitHub Pages). Sběr dat, redakční průchod a denní plán popisuje [provozní dokumentace](docs/operations.md).
+
 ## Důvěryhodnost před počtem bodů
 
 - **Neznámý čas se nevymýšlí.** Datum bez hodiny není tvrzení, že program trvá celý den.
