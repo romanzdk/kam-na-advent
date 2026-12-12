@@ -1495,7 +1495,7 @@ test('feedback panel lists no GitHub tips, never calls the GitHub API and says t
     assert.equal(calls, 0);
     for (const id of ['feedback-issues', 'feedback-list-status', 'feedback-search', 'feedback-search-link', 'report-search']) assert.equal(await page.locator(`#${id}`).count(), 0, id);
     assert.match(await page.locator('#feedback').innerText(), /po zpracování ho přesuneme do neveřejného repozitáře/);
-    assert.match(await page.locator('#feedback').innerText(), /stejný tip klidně pošlete znovu/);
+    assert.match(await page.locator('#feedback').innerText(), /u nové akce stejný tip klidně pošlete znovu.*ověření jeho stavu/);
     assert.match(await page.locator('#report-dialog').textContent(), /dokud ho nezpracujeme/);
     assert.deepEqual(errors, []);
   }, { mobile });
