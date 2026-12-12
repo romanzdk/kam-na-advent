@@ -1,6 +1,6 @@
 # Redakčně ověřené akce a jejich přenos
 
-`data/reviewed-events.json` je verzovaný veřejný výběr faktů s původními daty ověření. Jeho kanonický přenosový zdroj je `https://raw.githubusercontent.com/romanzdk/advent-cesko-pilot/main/data/reviewed-events.json`. Neobsahuje osobní kalendář, účastníky ani neveřejný výzkumný stav. Přenos nesmí záviset na dostupnosti jiného webu nebo soukromého repozitáře.
+`data/reviewed-events.json` v tomto repozitáři je verzovaný veřejný výběr faktů (místní snapshot) s původními daty ověření. Neobsahuje osobní kalendář, účastníky ani neveřejný výzkumný stav. V produkčním provozu se živý přenos konfiguruje soukromě (`private/reviewed-feed.json`, viz [docs/content-repair.md](content-repair.md)) na schválenou veřejnou HTTPS adresu kanonického souboru; přenos nesmí záviset na soukromém repozitáři ani na cizím neověřeném webu. Při nedostupnosti feedu se zachovají poslední přijaté záznamy v SQLite (před prvním přijetím feedu se použije místní snapshot) a v pokrytí se viditelně označí chyba.
 
 - Před změnou načtěte aktuální `main`, skutečnou veřejnou projekci a odpovídající místní databázi. Čerstvý Git není důkazem úplné databáze. Nesoulad vyžaduje zastavení publikace, ne přegenerování menšího katalogu.
 - Nový veřejný podnět nejdřív porovnejte podle primární URL, dne, skutečné obce, místa a programu s celým katalogem. Jiný výzkumný identifikátor není nová akce. Zachovejte existující kanonické ID, vlastníka zdroje a původní ověření nedotčených položek.
