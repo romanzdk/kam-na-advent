@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:30:29+00:00",
+  "generatedAt": "2026-12-15T07:31:19+00:00",
   "candidates": [
     {
       "title": "Den otevřených dveří a vánoční jarmark v ZŠ a MŠ Damníkov",
@@ -467,6 +467,11 @@
       "reason": "Chybí strukturovaný detail jedné události."
     },
     {
+      "title": "MKS Třebíč akce leden a tipy na vánoční dárky",
+      "url": "https://www.obec-blatnice.cz/zivot-v-obci/kalendar-akci/mks-trebic-akce-leden-a-tipy-na-vanocni-darky-321_21cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Vánoční divadlo",
       "url": "https://www.obec-blatnice.cz/zivot-v-obci/kalendar-akci/vanocni-divadlo-1002_137cs3999.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -722,6 +727,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Sousedské adventní setkání",
+      "url": "https://www.obec-brest.cz/obec-147/kultura-a-akce/sousedske-adventni-setkani-1569_386cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Adventní koncert",
       "url": "https://www.obec-brezany.cz/zivot-v-obci/kalendar-akci/adventni-koncert-643_140cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -825,6 +835,11 @@
       "title": "Betlém aneb Putování za hvězdou",
       "url": "https://www.gotobrno.cz/akce/betlem-aneb-putovani-za-hvezdou-3/",
       "reason": "Více různých dat vyžaduje ruční kontrolu."
+    },
+    {
+      "title": "Klub anonymních ekonomů + nevánoční karaoke večírek",
+      "url": "https://www.gotobrno.cz/akce/klub-anonymnich-ekonomu-nevanocni-karaoke-vecirek/",
+      "reason": "Místo konání neuvádí obec zdroje; ověřte lokalitu."
     },
     {
       "title": "Kouzelník Mišuge – Vánoční speciál",
@@ -1130,6 +1145,11 @@
       "title": "Čavisovský jarmark",
       "url": "https://www.cavisov.cz/aktualne/kalendar-akci/cavisovsky-jarmark-1649_165cs.html",
       "reason": "Rozporná data v těle události vyžadují ověření."
+    },
+    {
+      "title": "Vánoční trhy na zámku",
+      "url": "https://www.cebiv.cz/kultura/akce-v-obci/vanocni-trhy-na-zamku-752_164cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
       "title": "Vánoce na zámku Čechy pod Kosířem",
@@ -1467,6 +1487,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "DOBROČINNÝ ADVENTNÍ KONCERT",
+      "url": "https://www.velenice.cz/volny-cas/kalendar-akci/dobrocinny-adventni-koncert-1271_590cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "MUSICA DOLCE VITA",
       "url": "https://www.velenice.cz/volny-cas/kalendar-akci/musica-dolce-vita-1261_581cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -1489,6 +1514,11 @@
     {
       "title": "VÁNOČNÍ KOULENÍ O CENY",
       "url": "https://www.velenice.cz/volny-cas/kalendar-akci/vanocni-kouleni-o-ceny-1267_588cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "VÁNOČNÍ ZPÍVÁNÍ V KOSTELE SV. ANEŽKY ČESKÉ",
+      "url": "https://www.velenice.cz/volny-cas/kalendar-akci/vanocni-zpivani-v-kostele-sv-anezky-ceske-1272_591cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -1712,6 +1742,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Vánoční prodej ryb",
+      "url": "https://www.chotysany.cz/zivot-v-obci/kam-za-kulturou/vanocni-prodej-ryb-522_167cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Farmářské trhy",
       "url": "https://www.chrastava.eu/volny-cas/kalendar-akci/farmarske-trhy-5088_773cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -1754,6 +1789,11 @@
     {
       "title": "SKLENĚNÉ VÁNOCE",
       "url": "https://www.chvalovice.cz/aktualne/kalendar-akci/sklenene-vanoce-1477_563cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční koncert kytaristů 20.12.2026",
+      "url": "https://www.chvalsiny.cz/aktualne/kalendar-akci/vanocni-koncert-kytaristu-20122026-331_80cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -1817,8 +1857,18 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Adventní program na zámečku Vysoká Lhota",
+      "url": "https://www.ctyrkoly.cz/obec/kalendar-akci-v-obci-a-okoli/adventni-program-na-zamecku-vysoka-lhota-1123_584cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "LokALL - Slavnosti dobra a radosti o třetím adventu v Čerčanech 13.12.",
       "url": "https://www.ctyrkoly.cz/obec/kalendar-akci-v-obci-a-okoli/lokall-slavnosti-dobra-a-radosti-o-tretim-adventu-v-cercanech-1312-1119_580cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Louskáček: Vánoční příběh v Kině Čerčany 19.12.",
+      "url": "https://www.ctyrkoly.cz/obec/kalendar-akci-v-obci-a-okoli/louskacek-vanocni-pribeh-v-kine-cercany-1912-1122_583cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -1934,6 +1984,11 @@
     {
       "title": "Workshop tvoření vánočních macramé dekorací",
       "url": "https://www.novemestonm.cz/volny-cas/kalendar-akci-1/workshop-tvoreni-vanocnich-macrame-dekoraci-18990_15172cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "4. Advent v Žatci - Adventní ladění",
+      "url": "https://www.mesto-zatec.cz/kalendar-akci-3/4-advent-v-zatci-adventni-ladeni-1052_1280cs4903.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -2120,6 +2175,11 @@
       "title": "Vánoční jarmark",
       "url": "https://www.dlouhy-most.cz/obec/kalendar-akci/vanocni-jarmark-733_314cs.html",
       "reason": "Rozporná data v těle události vyžadují ověření."
+    },
+    {
+      "title": "Vánoční koncert s Betlémským světlem",
+      "url": "https://www.dlouhy-most.cz/obec/kalendar-akci/vanocni-koncert-s-betlemskym-svetlem-743_320cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
       "title": "Adventní koncert v Černovicích",
@@ -2482,6 +2542,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Jarmark 17.12.",
+      "url": "https://www.dusniky.cz/aktualne/kalendar-akci/jarmark-1712-726_128cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Adventní neděle na Dvorečku",
       "url": "https://www.obecdysina.cz/aktualne/kam-za-kulturou/adventni-nedele-na-dvorecku-2617_1309cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -2587,6 +2652,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Adventní zpívání",
+      "url": "https://www.frystak.cz/aktualne/kalendar-akci/adventni-zpivani-2343_505cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Hledáme ochotné světlonoše pro naši vánoční hru",
       "url": "https://www.frystak.cz/aktualne/kalendar-akci/hledame-ochotne-svetlonose-pro-nasi-vanocni-hru-2296_483cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -2614,6 +2684,11 @@
     {
       "title": "Vánoční dílničky ve Stupárovicích",
       "url": "https://www.golcuv-jenikov.cz/aktualne/kalendar-akci/vanocni-dilnicky-ve-stuparovicich-2323_808cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční jízdy na Kolínské řepařské drážce",
+      "url": "https://www.golcuv-jenikov.cz/aktualne/kalendar-akci/vanocni-jizdy-na-kolinske-reparske-drazce-2365_811cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -3187,6 +3262,11 @@
       "reason": "Ověřené rozhodnutí již neodpovídá detailu; ověřte znovu."
     },
     {
+      "title": "talkshow: Na tři s Mirkou – vánoční díl",
+      "url": "https://humpolec.cz/akce/talkshow-na-tri-s-mirkou-vanocni-dil/",
+      "reason": "Ověřené rozhodnutí již neodpovídá detailu; ověřte znovu."
+    },
+    {
       "title": "Vánoční den v Medou",
       "url": "https://humpolec.cz/akce/vanocni-den-v-medou/",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -3627,8 +3707,18 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "VÁNOČNÍ FILMOVÝ VEČER",
+      "url": "https://www.jaromer-josefov.cz/volny-cas/akce/akce-v-obci/vanocni-filmovy-vecer-8703_10852cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "VÁNOČNÍ JARMARK NA OSTROVĚ",
       "url": "https://www.jaromer-josefov.cz/volny-cas/akce/akce-v-obci/vanocni-jarmark-na-ostrove-8622_10770cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "VÁNOČNÍ PÁRTY S JEŽÍKEM A GRINCHEM",
+      "url": "https://www.jaromer-josefov.cz/volny-cas/akce/akce-v-obci/vanocni-party-s-jezikem-a-grinchem-8704_10853cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -3874,6 +3964,11 @@
     {
       "title": "Betlémské světlo v Jevíčku",
       "url": "https://www.jevicko.cz/tic-volny-cas/kulturni-akce-a-kd-astra-jevicko/betlemske-svetlo-v-jevicku-2241_433cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Bigbeatový adventní večírek v Jevíčku",
+      "url": "https://www.jevicko.cz/tic-volny-cas/kulturni-akce-a-kd-astra-jevicko/bigbeatovy-adventni-vecirek-v-jevicku-2274_451cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -4177,6 +4272,16 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Vánoční prodejní výstava",
+      "url": "https://www.kamenicna.cz/obec/aktualne/kalendar-akci/akce-v-obci-a-okoli/vanocni-prodejni-vystava-447_205cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční prodejní výstava",
+      "url": "https://www.kamenicna.cz/obec/aktualne/kalendar-akci/akce-v-obci-a-okoli/vanocni-prodejni-vystava-447_206cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Adventní trhy v Kamenném Újezdě",
       "url": "https://www.kamennyujezd.cz/obec/kalendar-akci/adventni-trhy-v-kamennem-ujezde-213_42cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -4232,6 +4337,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Vánoční turnaj v deskových hrách",
+      "url": "https://www.katerinice.cz/aktualne/kalendar-akci/vanocni-turnaj-v-deskovych-hrach-1412_185cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Vánoční workshop (tvorba vánoční dekorace) a rukodělný jarmark \"Šikovné ručičky nejen naší vesničky\"",
       "url": "https://www.katerinice.cz/aktualne/kalendar-akci/vanocni-workshop-tvorba-vanocni-dekorace-a-rukodelny-jarmark-sikovne-rucicky-nejen-nasi-vesnicky-1194_155cs.html",
       "reason": "Rozporná data v těle události vyžadují ověření."
@@ -4274,6 +4384,11 @@
     {
       "title": "Rozsvícení vánočního stromečku 27.11.2026 od 18 hodin",
       "url": "https://www.klabava.eu/aktualne/kalendar-akci/rozsviceni-vanocniho-stromecku-27112026-od-18-hodin-239_50cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Zpívání pod vánočním stromem 19.12.2026 od 17 hodin",
+      "url": "https://www.klabava.eu/aktualne/kalendar-akci/zpivani-pod-vanocnim-stromem-19122026-od-17-hodin-244_51cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -4362,6 +4477,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Zpívání u vánočního stromu",
+      "url": "https://www.koberice.cz/aktualne/kalendar-akci/zpivani-u-vanocniho-stromu-4363_953cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Vyšívané přání",
       "url": "https://www.kojatky.cz/obcan/kalendar-akci/vysivane-prani-1022_307cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -4417,6 +4537,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "15. adventní slavnost na školním dvoře ZŠ Mánesova",
+      "url": "https://www.kokasice.cz/aktualne/kalendar-akci/15-adventni-slavnost-na-skolnim-dvore-zs-manesova-2562_1718cs2239.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Kateřina Marie Tichá & Bandjeez - Vánoční koncert",
       "url": "https://www.kokasice.cz/aktualne/kalendar-akci/katerina-marie-ticha-bandjeez-vanocni-koncert-1227_625cs1345.html",
       "reason": "Rozporná data v těle události vyžadují ověření."
@@ -4424,6 +4549,11 @@
     {
       "title": "Mikulášská na náměstí",
       "url": "https://www.kokasice.cz/aktualne/kalendar-akci/mikulasska-na-namesti-2017_571cs354.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Oživený betlém",
+      "url": "https://www.kokasice.cz/aktualne/kalendar-akci/oziveny-betlem-2564_1720cs2239.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -4462,8 +4592,23 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Vánoční jarmark v ZŠ Gagarinova",
+      "url": "https://www.kokasice.cz/aktualne/kalendar-akci/vanocni-jarmark-v-zs-gagarinova-2563_1719cs2239.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Vánoční koncert Báry Zemanové s kapelou a rozsvícení vánočního stromu",
       "url": "https://www.kokasice.cz/aktualne/kalendar-akci/vanocni-koncert-bary-zemanove-s-kapelou-a-rozsviceni-vanocniho-stromu-422_51cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční koncert kapely TAKiTAK",
+      "url": "https://www.kokasice.cz/aktualne/kalendar-akci/vanocni-koncert-kapely-takitak-2566_1722cs2239.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční koncert žáků ZUŠ",
+      "url": "https://www.kokasice.cz/aktualne/kalendar-akci/vanocni-koncert-zaku-zus-2565_1721cs2239.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -4479,6 +4624,11 @@
     {
       "title": "Vánoční vyrábění s Bárou",
       "url": "https://www.kokasice.cz/aktualne/kalendar-akci/vanocni-vyrabeni-s-barou-1294_660cs1345.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční zpívání - pěvecký soubor HLAHOLKY",
+      "url": "https://www.kokasice.cz/aktualne/kalendar-akci/vanocni-zpivani-pevecky-soubor-hlaholky-2568_1724cs2239.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -4570,6 +4720,11 @@
       "title": "Vánoční koncert",
       "url": "https://www.obeckostice.cz/aktualne/kalendar-akci/vanocni-koncert-645_191cs.html",
       "reason": "Rozporná data v těle události vyžadují ověření."
+    },
+    {
+      "title": "V tom Vánočním čase",
+      "url": "https://www.kotovice.cz/aktualne/kalendar-akci/v-tom-vanocnim-case-21_9cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
       "title": "Adventní trhy v Českých Budějovicích",
@@ -5312,6 +5467,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Betlémské světlo",
+      "url": "https://www.obeclipa.cz/aktualne/kalendar-akci/betlemske-svetlo-2492_173cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Betlémské světlo a živý betlém",
       "url": "https://www.lipuvka.eu/zivot-v-obci/kalendar-akci-1/betlemske-svetlo-a-zivy-betlem-400_120cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -5887,6 +6047,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Vánoční zpívání v kostele",
+      "url": "https://www.louznice.com/obec/kalendar-akci/vanocni-zpivani-v-kostele-1617_263cs725.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Výstava betlémů ve Vejměnku u Boučkova statku",
       "url": "https://www.louznice.com/obec/kalendar-akci/vystava-betlemu-ve-vejmenku-u-bouckova-statku-2323_666cs1508.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -5992,6 +6157,11 @@
       "reason": "Rozporná data v těle události vyžadují ověření."
     },
     {
+      "title": "VÁNOČNÍ KONCERT V LUŽNICI",
+      "url": "https://www.obec-luznice.cz/obec-1/akce-v-obci/vanocni-koncert-v-luznici-953_193cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Polabské vánoční trhy na výstavišti v Lysé nad Labem 2026",
       "url": "https://www.kudyznudy.cz/akce/polabske-vanocni-trhy-na-vystavisti-v-lyse-nad-lab",
       "reason": "Chybí strukturovaný detail jedné události."
@@ -6022,6 +6192,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Předvánoční posezení v knihovně",
+      "url": "https://www.obecmalamorava.cz/volny-cas/kalendar-akci/predvanocni-posezeni-v-knihovne-656_183cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Vánoční besídka MŠ Malá Morava",
       "url": "https://www.obecmalamorava.cz/volny-cas/kalendar-akci/vanocni-besidka-ms-mala-morava-646_173cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -6035,6 +6210,11 @@
       "title": "Vánoční mše v Podlesí",
       "url": "https://www.obecmalamorava.cz/volny-cas/kalendar-akci/vanocni-mse-v-podlesi-650_177cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční tvoření v knihovně Malá Morava",
+      "url": "https://www.obecmalamorava.cz/volny-cas/kalendar-akci/vanocni-tvoreni-v-knihovne-mala-morava-655_182cs.html",
+      "reason": "Rozporná data v těle události vyžadují ověření."
     },
     {
       "title": "Vánoční tvoření v MŠ Malá Morava",
@@ -6289,6 +6469,11 @@
     {
       "title": "Vánoce ve škole",
       "url": "https://www.milin.cz/cs/volny-cas/kalendar-akci/vanoce-ve-skole-2882_958cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Živý betlém a betlémské světlo",
+      "url": "https://www.milin.cz/cs/volny-cas/kalendar-akci/zivy-betlem-a-betlemske-svetlo-2900_967cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -7517,6 +7702,11 @@
       "reason": "Nejednoznačný termín nebo místo akce; ověřte detail."
     },
     {
+      "title": "Ostravské Vánoce - Hana Fialová a band Jakuba Žídka",
+      "url": "https://www.ostravainfo.cz/cz/akce/186482-ostravske-vanoce-hana-fialova-a-band-jakuba-zidka.html",
+      "reason": "Nejednoznačný termín nebo místo akce; ověřte detail."
+    },
+    {
       "title": "Ostravské Vánoce - Adventní sobota s Českou televizí",
       "url": "https://www.ostravainfo.cz/cz/akce/186514-ostravske-vanoce-adventni-sobota-s-ceskou-televizi.html",
       "reason": "Nejednoznačný termín nebo místo akce; ověřte detail."
@@ -7914,6 +8104,11 @@
     {
       "title": "Mikulášská nadílka",
       "url": "https://www.pec-obec.cz/obec/kalendar-akci/mikulasska-nadilka-545_209cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Zpívání pod vánočním stromečkem",
+      "url": "https://www.pec-obec.cz/obec/kalendar-akci/zpivani-pod-vanocnim-stromeckem-550_211cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -8569,6 +8764,11 @@
     {
       "title": "Společné zpívání koled",
       "url": "https://www.prednivyton.cz/aktuality/kalendar-akci/spolecne-zpivani-koled-789_358cs2281.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Tradiční vánoční koncert v Rožmberku nad Vltavou",
+      "url": "https://www.prednivyton.cz/aktuality/kalendar-akci/tradicni-vanocni-koncert-v-rozmberku-nad-vltavou-293_104cs2283.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -9532,6 +9732,11 @@
       "reason": "Více termínů nebo nejednoznačný termín události; ověřte jednotlivé termíny."
     },
     {
+      "title": "BETLÉMSKÉ SVĚTLO",
+      "url": "https://www.rohatec.cz/aktualne/kalendar-akci/betlemske-svetlo-2335_1181cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "VÁNOČNÍ KOLEDOVÁNÍ",
       "url": "https://www.rohatec.cz/aktualne/kalendar-akci/vanocni-koledovani-2331_1177cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -9647,6 +9852,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Vánoční program v Rovensku p. Tr.",
+      "url": "https://www.rovensko.cz/volny-cas/kalendar-akci/vanocni-program-v-rovensku-p-tr-1386_485cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Zahrádkářský vandr - Vánoční trhy do Drážďan",
       "url": "https://www.rovensko.cz/volny-cas/kalendar-akci/zahradkarsky-vandr-vanocni-trhy-do-drazdan-1366_479cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -9734,6 +9944,11 @@
     {
       "title": "3. adventní koncert",
       "url": "https://www.roznov.cz/dre-cs/82030-3-adventni-koncert.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "4. adventní koncert",
+      "url": "https://www.roznov.cz/dre-cs/82035-4-adventni-koncert.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -10042,6 +10257,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Světlo z Betléma u kapličky ve čtvrtek 24.12.2026 od 14:00 hodin",
+      "url": "https://www.sibrina.cz/prakticke-info/kalendar-akci/svetlo-z-betlema-u-kaplicky-ve-ctvrtek-24122026-od-1400-hodin-1638_218cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Adventní koncert v Kobeřicích",
       "url": "https://www.silherovice.cz/aktualne/kalendar-akci/adventni-koncert-v-kobericich-1198_663cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -10152,6 +10372,11 @@
       "reason": "Nejednoznačný termín nebo místo akce; ověřte detail."
     },
     {
+      "title": "Vánoční koncert hudebních souborů ZUŠ Slatiňany",
+      "url": "https://www.slatinany.cz/mesto/aktuality/vanocni-koncert-hudebnich-souboru-zus-slatinany",
+      "reason": "Nejednoznačný termín nebo místo akce; ověřte detail."
+    },
+    {
       "title": "Vánoční koncert Jany Sychrovské v kostele sv. Martina",
       "url": "https://www.slatinany.cz/mesto/aktuality/vanocni-koncert-jany-sychrovske-v-kostele-sv-martina",
       "reason": "Nejednoznačný termín nebo místo akce; ověřte detail."
@@ -10254,6 +10479,11 @@
     {
       "title": "Vánoční besídka",
       "url": "https://www.slavkov-u-opavy.cz/aktuality-1/kalendar-akci/vanocni-besidka-2172_399cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Adventní jarmark Dobersberg",
+      "url": "https://www.slavonice-mesto.cz/mesto/aktualni-informace-obcanum/kalendar-akci/adventni-jarmark-dobersberg-902_552cs4809.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -10402,6 +10632,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Adventní koncert",
+      "url": "https://www.musobeslav.cz/infocentrum/kalendar-akci/kulturni-akce/adventni-koncert-5590_1607cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Adventní koncert - Zuš Soběslav",
       "url": "https://www.musobeslav.cz/infocentrum/kalendar-akci/kulturni-akce/adventni-koncert-zus-sobeslav-5548_1578cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -10432,6 +10667,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Městská věž v Soběslavi",
+      "url": "https://www.musobeslav.cz/infocentrum/kalendar-akci/kulturni-akce/mestska-vez-v-sobeslavi-5517_1563cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Mikulášská stezka - v parku u altánu",
       "url": "https://www.musobeslav.cz/infocentrum/kalendar-akci/kulturni-akce/mikulasska-stezka-v-parku-u-altanu-5487_1548cs.html",
       "reason": "Ověřené rozhodnutí již neodpovídá detailu; ověřte znovu."
@@ -10444,6 +10684,11 @@
     {
       "title": "Vánoční koncert",
       "url": "https://www.musobeslav.cz/infocentrum/kalendar-akci/kulturni-akce/vanocni-koncert-5551_1581cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční vystoupení - krasobruslení",
+      "url": "https://www.musobeslav.cz/infocentrum/kalendar-akci/kulturni-akce/vanocni-vystoupeni-krasobrusleni-5585_1605cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -10677,6 +10922,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Bohuňovice: Vánoční koncert",
+      "url": "https://www.sternberk.eu/aktuality/kalendar-akci/bohunovice-vanocni-koncert-3494_4300cs3451.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "DOD ZŠ nám. Svobody 3 aneb Vánoční pohodový den",
       "url": "https://www.sternberk.eu/aktuality/kalendar-akci/dod-zs-nam-svobody-3-aneb-vanocni-pohodovy-den-3470_4275cs3451.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -10812,6 +11062,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Vánoční punč",
+      "url": "https://www.strazna.cz/obec/kalendar-akci/vanocni-punc-108_24cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "ADVENTNÍ TROUBENÍ",
       "url": "https://www.strelskehostice.cz/aktualne/kalendar-akci/adventni-troubeni-1097_140cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -10827,8 +11082,58 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "15. adventní slavnost na školním dvoře ZŠ Mánesova",
+      "url": "https://www.mustribro.cz/kultura-a-sport/kulturni-spolecensky-a-sportovni-kalendar-akci/15-adventni-slavnost-na-skolnim-dvore-zs-manesova-2562_1718cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "42. ročník Vánoční míle",
+      "url": "https://www.mustribro.cz/kultura-a-sport/kulturni-spolecensky-a-sportovni-kalendar-akci/42-rocnik-vanocni-mile-2571_1727cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Betlémské světlo v Hornickém skanzenu",
+      "url": "https://www.mustribro.cz/kultura-a-sport/kulturni-spolecensky-a-sportovni-kalendar-akci/betlemske-svetlo-v-hornickem-skanzenu-2569_1725cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Oživený betlém",
+      "url": "https://www.mustribro.cz/kultura-a-sport/kulturni-spolecensky-a-sportovni-kalendar-akci/oziveny-betlem-2564_1720cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční jarmark v ZŠ Gagarinova",
+      "url": "https://www.mustribro.cz/kultura-a-sport/kulturni-spolecensky-a-sportovni-kalendar-akci/vanocni-jarmark-v-zs-gagarinova-2563_1719cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční koncert kapely TAKiTAK",
+      "url": "https://www.mustribro.cz/kultura-a-sport/kulturni-spolecensky-a-sportovni-kalendar-akci/vanocni-koncert-kapely-takitak-2566_1722cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční koncert žáků ZUŠ",
+      "url": "https://www.mustribro.cz/kultura-a-sport/kulturni-spolecensky-a-sportovni-kalendar-akci/vanocni-koncert-zaku-zus-2565_1721cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční ples",
+      "url": "https://www.mustribro.cz/kultura-a-sport/kulturni-spolecensky-a-sportovni-kalendar-akci/vanocni-ples-2567_1723cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční zpívání - pěvecký soubor HLAHOLKY",
+      "url": "https://www.mustribro.cz/kultura-a-sport/kulturni-spolecensky-a-sportovni-kalendar-akci/vanocni-zpivani-pevecky-soubor-hlaholky-2568_1724cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Adventní koncert",
       "url": "https://www.strunkovicenadblanici.cz/aktualne/kalendar-akci/adventni-koncert-1514_659cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Zpívání u vánočního stromečku v Šipouně",
+      "url": "https://www.strunkovicenadblanici.cz/aktualne/kalendar-akci/zpivani-u-vanocniho-stromecku-v-sipoune-1545_673cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -10997,8 +11302,18 @@
       "reason": "Více termínů nebo nejednoznačný termín události; ověřte jednotlivé termíny."
     },
     {
+      "title": "Myši v akci: Vánoční past",
+      "url": "https://www.sumperk.cz/dre-cs/22728-mysi-v-akci-vanocni-past.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Adventní koncert",
       "url": "https://www.svatamari.cz/aktualne/kalendar-akci/adventni-koncert-223_111cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční koncert CrazyBand",
+      "url": "https://www.svatamari.cz/aktualne/kalendar-akci/vanocni-koncert-crazyband-229_117cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -11859,6 +12174,11 @@
     {
       "title": "Mikulášská nadílka",
       "url": "https://www.vedomice.cz/aktualne/kalendar-akci/mikulasska-nadilka-416_88cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Betlémské světlo",
+      "url": "https://www.velemin.cz/deni-v-obci/kalendar-akci/betlemske-svetlo-1920_354cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
