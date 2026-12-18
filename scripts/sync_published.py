@@ -54,7 +54,58 @@ def projected_events(con, registry):
     return events
 
 
-def checkpoint_reviewed(con, root, registry, docs, commit, projection_sha, *, checkpoint=None, owned=False):
+def retained_transfer_clocks(con, registry, docs, projection_sha, saved):
+    """Recognize a completed, unchanged feed transfer before a failed publish."""
+    if not saved or not saved.get('_commit') or any(saved[k] != docs[k] for k in docs):
+        return set()
+    sources = [s for s in registry['sources'] if s['adapter']=='reviewed-public']
+    tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if not sources or not {'reviewed_state','reviewed_provenance'} <= tables:
+        return set()
+    public = {e['id']:e for e in docs['events']['events']}
+    actual = {}
+    for sid, payload in con.execute('SELECT source_id,payload FROM events'):
+        e = json.loads(payload)
+        actual.setdefault(sid,{})[e['id']] = e
+    states = {i:json.loads(p) for i,p in con.execute('SELECT id,payload FROM source_state')}
+    lineage = {i:json.loads(p) for i,p in con.execute('SELECT source_id,payload FROM reviewed_state')}
+    reviewed = {s['id'] for s in sources}
+    receipts = None
+    result = set()
+    for expected in docs['coverage']['sources']:
+        sid = expected['id']
+        old, prior = states.get(sid,{}), lineage.get(sid,{})
+        clock = old.get('lastChecked')
+        if (sid not in reviewed or old==expected or not clock or old.get('lastSuccess')!=clock
+                or expected.get('status')!='ok' or expected.get('lastError') is not None
+                or dict(old,lastChecked=expected.get('lastChecked'),lastSuccess=expected.get('lastSuccess'))!=expected):
+            continue
+        try:
+            if not all(datetime.fromisoformat(clock)>datetime.fromisoformat(expected[k]) for k in ('lastChecked','lastSuccess')):
+                continue
+        except (ValueError,TypeError,KeyError):
+            continue
+        if (not prior.get('initialized') or prior.get('origin')!='feed' or not prior.get('acceptedAt')
+                or not all(re.fullmatch(r'[0-9a-f]{64}',prior.get(k,'') or '') for k in ('acceptedHash','bodyHash'))
+                or prior.get('publishedCommit')!=saved.get('_commit') or prior.get('publishedProjectionSHA')!=projection_sha):
+            continue
+        if receipts is None:
+            receipts = {}
+            for eid, stamp, evidence, body, url in con.execute(
+                    "SELECT event_id,retrieved_at,evidence_at,body_hash,feed_url FROM reviewed_provenance WHERE origin='feed' AND feed_url IS NOT NULL"):
+                receipts.setdefault((eid,stamp,evidence,body),set()).add(url)
+        records = actual.get(sid,{})
+        def replayed(eid,e,index=receipts):
+            evidence, body = e['verifiedAt'], prior['bodyHash']
+            return bool(index.get((eid,clock,evidence,body),set()) &
+                        index.get((eid,expected['lastSuccess'],evidence,body),set()))
+        if (records and len(records)==expected.get('eventCount') and all(public.get(eid)==e and
+                replayed(eid,e) for eid,e in records.items())):
+            result.add(sid)
+    return result
+
+
+def checkpoint_reviewed(con, root, registry, docs, commit, projection_sha, *, checkpoint=None, owned=False, retained=()):
     sources = [s for s in registry['sources'] if s.get('adapter')=='reviewed-public']
     if not sources:
         return
@@ -86,7 +137,9 @@ def checkpoint_reviewed(con, root, registry, docs, commit, projection_sha, *, ch
                     and prior.get('acceptedHash')!=snapshot_hash
                     and prior.get('acceptedAt') and datetime.fromisoformat(prior['acceptedAt'])>=stamp
                     and all(re.fullmatch(r'[0-9a-f]{64}',prior.get(k,'')) for k in ('acceptedHash','bodyHash')))
-        if preserve:
+        if source['id'] in retained and unchanged:
+            state = dict(prior,publishedCommit=commit,publishedProjectionSHA=projection_sha)
+        elif preserve:
             # An owned HEAD proves publication, not that an arbitrary older
             # private feed checkpoint describes it. Bind nonempty sources to
             # the latest native feed receipts before retaining their revision.
@@ -187,14 +240,17 @@ def adopt_published(root, commit, *, baseline=None):
             updated += bool(row)
         require({e['id']:e for e in projected_events(con,registry)} ==
                 {e['id']:e for e in docs['events']['events']}, 'sync-projection')
+        owned_public = owned_head==commit or bool(owned_head and baseline and owned_head==baseline.get('_commit')
+                                                 and all(docs[name]==baseline[name] for name in docs))
+        retained = retained_transfer_clocks(con,registry,docs,projection_sha,saved)
         for state in docs['coverage']['sources']:
             row = con.execute('SELECT payload FROM source_state WHERE id=?',(state['id'],)).fetchone()
             if row:
                 old = json.loads(row[0])
-                require(old==state or any(old==s for p in previous for s in p['coverage']['sources']
-                                         if s['id']==state['id']), 'sync-state-conflict')
-                if old==state:
+                if old==state or state['id'] in retained:
                     continue
+                require(any(old==s for p in previous for s in p['coverage']['sources']
+                            if s['id']==state['id']), 'sync-state-conflict')
             con.execute('INSERT INTO source_state VALUES (?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
                         (state['id'],json.dumps(state,ensure_ascii=False)))
         for candidate in docs['review']['candidates']:
@@ -224,10 +280,8 @@ def adopt_published(root, commit, *, baseline=None):
         actual_reviews = collector.projected_reviews(con, patterns)
         canonical = lambda items: Counter(json.dumps(item,sort_keys=True,ensure_ascii=False) for item in items)
         require(canonical(actual_reviews)==canonical(docs['review']['candidates']), 'sync-review-projection')
-        owned_public = owned_head==commit or bool(owned_head and baseline and owned_head==baseline.get('_commit')
-                                                 and all(docs[name]==baseline[name] for name in docs))
         snapshot_hash = checkpoint_reviewed(con,root,registry,docs,commit,projection_sha,
-                                            checkpoint=saved,owned=owned_public)
+                                            checkpoint=saved,owned=owned_public,retained=retained)
         saved = dict(docs,_commit=commit,_reviewedSnapshotHash=snapshot_hash)
         con.execute('INSERT INTO published_sync VALUES (1,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',(json.dumps(saved,ensure_ascii=False),))
         con.commit()

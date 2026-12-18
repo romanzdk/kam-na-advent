@@ -232,11 +232,45 @@ class RuntimeSyncTests(unittest.TestCase):
         git(self.foreign,'pull','--ff-only','origin','main')
         return reviewed, snapshot
 
-    def publish_reviewed_feed(self, feed):
+    def test_interrupted_unchanged_reviewed_transfer_keeps_newer_clock(self):
+        self.check_interrupted_transfer(False)
+
+    def test_interrupted_newer_feed_survives_two_code_only_deployments(self):
+        self.check_interrupted_transfer(True)
+
+    def check_interrupted_transfer(self, newer):
+        _, snapshot = self.editorial_fixture()
+        if newer:
+            snapshot = dict(snapshot,generatedAt='2026-11-13T10:00:00+01:00')
+        self.publish_reviewed_feed(snapshot, indent=2)
+        head = git(self.root,'rev-parse','HEAD')
+        docs = sync.documents(self.root)
+        sync.adopt_published(self.root,head,baseline=dict(docs,_commit=head))
+        stamp = '2026-11-14T10:00:00+01:00'
+        class Feed:
+            stats = {}
+            def get(self,url): return json.dumps(snapshot,indent=2).encode()
+        with patch.object(collector,'now',return_value=stamp):
+            collector.collect(self.registry,self.root/'private/events.sqlite',self.root/'preview',{},Feed(),
+                              reviewed_feed={'url':'https://owned.example.cz/feed'},reviewed_only=True)
+        before = {name:self.rows(name) for name in ('events','source_state','reviews','reviewed_provenance')}
+        for _ in range(2):
+            git(self.root,'commit','--allow-empty','-m','Code-only deployment')
+            commit = git(self.root,'rev-parse','HEAD')
+            result = sync.adopt_published(self.root,commit,baseline=dict(docs,_commit=head))
+            head = commit
+            self.assertEqual((result['inserted'],result['updated']),(0,0))
+            self.assertEqual({name:self.rows(name) for name in before},before)
+        with closing(sqlite3.connect(self.root/'private/events.sqlite')) as con, con:
+            con.execute('DELETE FROM reviewed_provenance WHERE retrieved_at=?',(stamp,))
+        with self.assertRaisesRegex(sync.SyncError,'sync-state-conflict'):
+            sync.adopt_published(self.root,head,baseline=dict(docs,_commit=head))
+
+    def publish_reviewed_feed(self, feed, *, indent=None):
         class Feed:
             stats = {}
             def get(self,url):
-                return json.dumps(feed).encode()
+                return json.dumps(feed,indent=indent).encode()
         def collect(root):
             with patch.object(collector,'now',return_value=feed['generatedAt']):
                 collector.collect(self.registry,root/'private/events.sqlite',root/'site',{},Feed(),
