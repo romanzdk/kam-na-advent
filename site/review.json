@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T07:31:30+00:00",
+  "generatedAt": "2026-12-23T07:31:19+00:00",
   "candidates": [
     {
       "title": "Betlémské světlo",
@@ -908,6 +908,11 @@
     },
     {
       "title": "Je nám líto, ale akce, kterou hledáte, již proběhla.",
+      "url": "https://www.gotobrno.cz/akce/vanocni-jarmark-ve-vesne/",
+      "reason": "Chybí strukturovaný detail jedné události."
+    },
+    {
+      "title": "Je nám líto, ale akce, kterou hledáte, již proběhla.",
       "url": "https://www.gotobrno.cz/akce/vanocni-ladeni-tvorive-vanocni-dilnicky/",
       "reason": "Chybí strukturovaný detail jedné události."
     },
@@ -1222,6 +1227,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Vánoční jízda",
+      "url": "https://www.cechypk.cz/aktualne/kalendar-akci/akce-u-nas/vanocni-jizda-2117_589cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Vánoční koncert",
       "url": "https://www.cechypk.cz/aktualne/kalendar-akci/akce-u-nas/vanocni-koncert-2108_586cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -1239,6 +1249,11 @@
     {
       "title": "Vánoční kondiční jízda",
       "url": "https://www.cejkovice.cz/obec/kalendar-akci-2/vanocni-kondicni-jizda-11185_383cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Vánoční plavání pro veřejnost",
+      "url": "https://www.cejkovice.cz/obec/kalendar-akci-2/vanocni-plavani-pro-verejnost-11184_382cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -3195,6 +3210,11 @@
       "title": "Noc betlémů 2026",
       "url": "https://www.kudyznudy.cz/akce/noc-betlemu",
       "reason": "Strukturovaná adresa neodpovídá obci zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Hornokamenická hospůdka: Vánoční opékání buřtů",
+      "url": "https://www.hornikamenice.cz/zivot-v-obci/kalendar-akci/hornokamenicka-hospudka-vanocni-opekani-burtu-359_178cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
       "title": "Mikuláš",
@@ -5294,6 +5314,11 @@
     {
       "title": "Jarmark v ZŠ Křižanovice",
       "url": "https://www.krizanovice.cz/udalosti-v-obci/kalendar-akci/jarmark-v-zs-krizanovice-1468_287cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Pochůzka pastýřů",
+      "url": "https://www.krizanovice.cz/udalosti-v-obci/kalendar-akci/pochuzka-pastyru-1291_254cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -7542,6 +7567,16 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Betlémské světlo v Nevězicích",
+      "url": "https://www.nevezice.cz/obec/kultura-a-volny-cas-pozvanky/betlemske-svetlo-v-nevezicich-136_58cs.html",
+      "reason": "Rozporná data v těle události vyžadují ověření."
+    },
+    {
+      "title": "Betlémské světlo v Nevězicích",
+      "url": "https://www.nevezice.cz/obec/kultura-a-volny-cas-pozvanky/betlemske-svetlo-v-nevezicich-136_59cs.html",
+      "reason": "Rozporná data v těle události vyžadují ověření."
+    },
+    {
       "title": "Adventní tvořivá dílna",
       "url": "https://www.nevojice.cz/zivot-v-obci/kalendar-akci/adventni-tvoriva-dilna-1968_64cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -7812,6 +7847,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "POŘAD BOHOSLUŽEB V DOBĚ VÁNOČNÍ",
+      "url": "https://www.mestonovyknin.cz/obcan/kalendar-akci/porad-bohosluzeb-v-dobe-vanocni-1220_513cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "VÁNOČNÍ ZASTAVENÍ",
       "url": "https://www.obecnovyoldrichov.cz/zivot-v-obci/kalendar-akci/vanocni-zastaveni-619_233cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -7929,6 +7969,11 @@
     {
       "title": "Adventní putování hvězdičky Kláry",
       "url": "https://www.ochozubrna.cz/zivot-v-obci/kalendar-akci/adventni-putovani-hvezdicky-klary-1271_506cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Chyťte si čerstvou rybu na vánoční stůl",
+      "url": "https://www.ochozubrna.cz/zivot-v-obci/kalendar-akci/chytte-si-cerstvou-rybu-na-vanocni-stul-1278_508cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -8414,6 +8459,11 @@
     {
       "title": "Hledaná akce již není k dispozici.",
       "url": "https://pardubice.eu/jak-praclovicek-k-ohni-prisel-a-zpivani-koled",
+      "reason": "Nejednoznačný termín nebo místo akce; ověřte detail."
+    },
+    {
+      "title": "Hledaná akce již není k dispozici.",
+      "url": "https://pardubice.eu/jakub-smolik-vanocni-koncert-40-let-s-vami-50606",
       "reason": "Nejednoznačný termín nebo místo akce; ověřte detail."
     },
     {
@@ -9280,6 +9330,11 @@
       "title": "B. Britten - A Ceremony of Carols",
       "url": "https://www.praha22.cz/volny-cas/prehled-akci-1/b-britten-a-ceremony-of-carols-7489_3541cs.html",
       "reason": "Ověřené rozhodnutí již neodpovídá detailu; ověřte znovu."
+    },
+    {
+      "title": "Betlémské světlo 2026",
+      "url": "https://www.praha22.cz/volny-cas/prehled-akci-1/betlemske-svetlo-2026-7597_3657cs.html",
+      "reason": "Rozporná data v těle události vyžadují ověření."
     },
     {
       "title": "Betlémské světlo v Hájku",
@@ -11152,6 +11207,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Žehnání betlémského světla",
+      "url": "https://www.sitborice.cz/aktualne/kalendar-akci/zehnani-betlemskeho-svetla-2056_298cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "ADVENTNÍ TVOŘENÍ",
       "url": "https://www.skotnice.cz/volny-cas/kalendar-akci/adventni-tvoreni-516_116cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -12002,6 +12062,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Sváteční bohoslužby ve Strunkovicích nad Blanicí",
+      "url": "https://www.strunkovicenadblanici.cz/aktualne/kalendar-akci/svatecni-bohosluzby-ve-strunkovicich-nad-blanici-1565_687cs.html",
+      "reason": "Rozporná data v těle události vyžadují ověření."
+    },
+    {
       "title": "Zpívání u vánočního stromečku v Šipouně",
       "url": "https://www.strunkovicenadblanici.cz/aktualne/kalendar-akci/zpivani-u-vanocniho-stromecku-v-sipoune-1545_673cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -12184,6 +12249,11 @@
     {
       "title": "Do knihovny za pohádkou – Příští zastávka Vánoce – Divadlo DNO",
       "url": "https://www.sumperk.cz/dre-cs/22695-do-knihovny-za-pohadkou-pristi-zastavka-vanoce-divadlo-dno.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "BETLÉMSKÉ SVĚTLO ŠUMPERK",
+      "url": "https://www.sumperk.cz/dre-cs/22724-betlemske-svetlo-sumperk.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
@@ -13317,6 +13387,11 @@
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
+      "title": "Setkání u betlému",
+      "url": "https://www.velky-osek.cz/volny-cas-aktuality-stalo-se-/akce-v-obci/setkani-u-betlemu-3201_616cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
       "title": "Česko zpívá koledy v Hradišťku I.",
       "url": "https://www.veltruby.cz/aktuality/kalendar-akci/cesko-zpiva-koledy-v-hradistku-i-2067_550cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
@@ -14399,6 +14474,11 @@
     {
       "title": "Rozdávání Betlémského světla 2026",
       "url": "https://www.zlonin.cz/prakticke-informace/kalendar-akci/rozdavani-betlemskeho-svetla-2026-1499_363cs.html",
+      "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
+    },
+    {
+      "title": "Zpívání u jesliček",
+      "url": "https://www.zlutava.cz/aktualne-1/kalendar-akci/zpivani-u-jeslicek-2379_621cs.html",
       "reason": "Místo konání není v ověřeném seznamu zdroje; ověřte lokalitu."
     },
     {
